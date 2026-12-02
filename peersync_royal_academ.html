@@ -1,0 +1,2350 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PeerSync AI - Princess Royal Academy Edition</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt (ภาษาไทยอ่านง่ายละมุน) & Cinzel / Playfair Display (สไตล์เจ้าหญิง) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,600;1,600&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Royal Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tone.js for gentle royal chimes -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        royal: ['Cinzel', 'Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        royal: {
+                            pink: '#FDF2F8',
+                            rose: '#FBCFE8',
+                            deepPink: '#DB2777',
+                            lavender: '#F3E8FF',
+                            purple: '#9333EA',
+                            gold: '#D97706',
+                            lightGold: '#FEF3C7',
+                            cream: '#FFFBEB',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'sparkle': 'sparkle 2s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        },
+                        sparkle: {
+                            '0%, 100%': { opacity: 1, transform: 'scale(1)' },
+                            '50%': { opacity: 0.6, transform: 'scale(1.15)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #FDF2F8 0%, #F3E8FF 50%, #FFFBEB 100%);
+            min-height: 100vh;
+            color: #4A1D4E;
+        }
+
+        /* กรอบการ์ดสไตล์วังหลวง */
+        .royal-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            border: 2px solid #FBCFE8;
+            box-shadow: 0 10px 25px -5px rgba(219, 39, 119, 0.1), 0 8px 10px -6px rgba(147, 51, 234, 0.1);
+            border-radius: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .royal-card:hover {
+            border-color: #F59E0B;
+            box-shadow: 0 15px 30px -5px rgba(217, 119, 6, 0.15);
+        }
+
+        /* ปุ่มสีทองอร่ามสไตล์เจ้าหญิง */
+        .btn-royal-gold {
+            background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(217, 119, 6, 0.35);
+            transition: all 0.25s ease;
+        }
+        .btn-royal-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(217, 119, 6, 0.5);
+            background: linear-gradient(135deg, #FBBF24 0%, #B45309 100%);
+        }
+
+        /* ปุ่มสีชมพู-ม่วงลาเวนเดอร์ */
+        .btn-royal-pink {
+            background: linear-gradient(135deg, #EC4899 0%, #9333EA 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.35);
+            transition: all 0.25s ease;
+        }
+        .btn-royal-pink:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(147, 51, 234, 0.45);
+        }
+
+        /* แถบเลื่อนสไตล์พาสเทล */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDF2F8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #F472B6;
+            border-radius: 10px;
+        }
+
+        .gold-text-gradient {
+            background: linear-gradient(to right, #B45309, #D97706, #F59E0B);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-pink-200 selection:text-pink-900 pb-12">
+
+    <!-- เอฟเฟกต์ประกายวิบวับพื้นหลัง -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <i class="fa-solid fa-sparkles text-amber-300 text-2xl absolute top-12 left-10 animate-sparkle opacity-60"></i>
+        <i class="fa-solid fa-crown text-pink-300 text-3xl absolute top-24 right-16 animate-float opacity-40"></i>
+        <i class="fa-solid fa-sparkles text-purple-300 text-xl absolute bottom-20 left-1/4 animate-sparkle opacity-60"></i>
+        <i class="fa-solid fa-wand-magic-sparkles text-amber-400 text-2xl absolute bottom-16 right-12 animate-float opacity-50"></i>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- หน้าจอเข้าสู่ระบบและลงทะเบียน (ROYAL GATE AUTHENTICATION VIEW)       -->
+    <!-- =================================================================== -->
+    <div id="royal-auth-screen" class="min-h-screen flex items-center justify-center p-4 sm:p-6 relative z-30">
+        <div class="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 royal-card overflow-hidden border-2 border-amber-300 shadow-2xl bg-white/95">
+            <!-- ด้านซ้าย: แบนเนอร์ต้อนรับสู่ปราสาทแห่งการเรียนรู้ -->
+            <div class="lg:col-span-5 bg-gradient-to-br from-pink-500 via-purple-600 to-amber-500 p-6 sm:p-8 text-white flex flex-col justify-between relative overflow-hidden">
+                <div class="relative z-10">
+                    <div class="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-md border border-white/40 flex items-center justify-center text-3xl text-amber-200 shadow-lg mb-5 animate-float">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-white/20 text-amber-100 text-xs font-bold border border-white/30">
+                        PeerSync AI • Royal Academy
+                    </span>
+                    <h1 class="text-2xl sm:text-3xl font-bold font-royal mt-3 leading-snug">
+                        ประตูสู่ปราสาทแห่งปัญญา
+                    </h1>
+                    <p class="text-xs sm:text-sm text-pink-100 mt-3 leading-relaxed">
+                        ผู้ช่วยสรุปบทเรียนอัจฉริยะและระบบจับคู่ติวแลกเปลี่ยนความรู้ (Skill-Swap) สำหรับเจ้าหญิงและเจ้าชายแห่งราชวิทยาลัย
+                    </p>
+                </div>
+
+                <div class="relative z-10 mt-6 space-y-2.5 text-xs bg-white/15 backdrop-blur-sm p-4 rounded-2xl border border-white/25">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles text-amber-200"></i>
+                        <span>วิเคราะห์จุดแข็ง-จุดอ่อนด้วย AI</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-book-bookmark text-amber-200"></i>
+                        <span>ห้องสมุดหลวง & แบบทดสอบวัดระดับ</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-user-group text-amber-200"></i>
+                        <span>จับคู่ติวและห้องติว Pomodoro Real-time</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ด้านขวา: ฟอร์มเข้าสู่ระบบ / ลงทะเบียน -->
+            <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-center">
+                <!-- แถบสลับโหมด เข้าสู่ระบบ / ลงทะเบียน -->
+                <div class="flex p-1.5 rounded-2xl bg-pink-50 border border-pink-200 mb-6">
+                    <button type="button" onclick="switchAuthTab('login')" id="auth-tab-login" class="flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow transition cursor-pointer">
+                        <i class="fa-solid fa-key mr-1.5"></i>เข้าสู่ระบบ (Sign In)
+                    </button>
+                    <button type="button" onclick="switchAuthTab('register')" id="auth-tab-register" class="flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-purple-800 hover:bg-pink-100 transition cursor-pointer">
+                        <i class="fa-solid fa-user-plus mr-1.5"></i>ลงทะเบียนใหม่ (Register)
+                    </button>
+                </div>
+
+                <!-- ฟอร์ม 1: เข้าสู่ระบบ (Sign In) -->
+                <form id="auth-form-login" onsubmit="handleStandardLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-purple-900 mb-1.5">รหัสนักศึกษา / อีเมลราชสำนัก</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-pink-400"></i>
+                            <input type="text" id="login-email" value="anya.princess@royal.ac.th" required placeholder="กรอกอีเมล หรือ รหัสนักศึกษา..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border-2 border-pink-200 focus:border-amber-400 focus:outline-none text-sm text-purple-950 bg-pink-50/40">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-purple-900 mb-1.5">รหัสผ่านเวทมนตร์ (Password)</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-pink-400"></i>
+                            <input type="password" id="login-password" value="royal1234" required placeholder="กรอกรหัสผ่าน..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border-2 border-pink-200 focus:border-amber-400 focus:outline-none text-sm text-purple-950 bg-pink-50/40">
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between text-xs">
+                        <label class="flex items-center gap-2 text-purple-800 cursor-pointer">
+                            <input type="checkbox" checked class="rounded text-pink-600 focus:ring-pink-500">
+                            <span>จดจำฉันไว้ในระบบ</span>
+                        </label>
+                        <span class="text-pink-600 font-medium">รหัสผ่านทดสอบ: royal1234</span>
+                    </div>
+
+                    <button type="submit" class="w-full btn-royal-gold py-3 rounded-2xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-castle"></i>
+                        <span>เข้าสู่ปราสาทแห่งการเรียนรู้</span>
+                    </button>
+
+                    <!-- ปุ่มเข้าสู่ระบบด่วน (Quick Demo Login) -->
+                    <div class="pt-4 border-t border-pink-100 space-y-2.5">
+                        <p class="text-xs font-bold text-center text-purple-700">✨ ทดลองเข้าใช้งานด่วน (ไม่ต้องพิมพ์รหัสผ่าน):</p>
+                        <button type="button" onclick="quickDemoLogin('anya')" class="w-full py-2.5 px-4 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-900 border border-pink-300 text-xs font-bold flex items-center justify-between transition cursor-pointer">
+                            <span>👸🏻 เข้าสู่ระบบด่วน: เจ้าหญิงอัญญา (เก่งคำนวณ / อ่อนอังกฤษ)</span>
+                            <i class="fa-solid fa-arrow-right text-pink-500"></i>
+                        </button>
+                        <button type="button" onclick="quickDemoLogin('leo')" class="w-full py-2.5 px-4 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-900 border border-purple-300 text-xs font-bold flex items-center justify-between transition cursor-pointer">
+                            <span>🤴🏻 เข้าสู่ระบบด่วน: เจ้าชายลีโอ (เก่งอังกฤษ / อ่อนคำนวณ)</span>
+                            <i class="fa-solid fa-arrow-right text-purple-500"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- ฟอร์ม 2: ลงทะเบียนเจ้าหญิง/เจ้าชายใหม่ (Register) -->
+                <form id="auth-form-register" onsubmit="handleRegister(event)" class="hidden space-y-3.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-purple-900 mb-1">พระนาม / ชื่อ-สกุล</label>
+                            <input type="text" id="reg-name" required placeholder="เช่น เจ้าหญิงลิลลี่ (Princess Lily)" class="w-full px-3.5 py-2 rounded-xl border-2 border-pink-200 focus:border-amber-400 focus:outline-none text-xs sm:text-sm text-purple-950">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-purple-900 mb-1">คณะ / สาขาวิชา</label>
+                            <input type="text" id="reg-major" required placeholder="เช่น คณะอักษรศาสตร์ ปี 2" class="w-full px-3.5 py-2 rounded-xl border-2 border-pink-200 focus:border-amber-400 focus:outline-none text-xs sm:text-sm text-purple-950">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-emerald-800 mb-1">🌟 วิชาที่เป็นจุดแข็ง (90%)</label>
+                            <select id="reg-strength" class="w-full px-3 py-2 rounded-xl border-2 border-emerald-200 focus:border-emerald-400 focus:outline-none text-xs sm:text-sm text-purple-950 bg-emerald-50/40">
+                                <option value="calculus">แคลคูลัส (Calculus)</option>
+                                <option value="english">ภาษาอังกฤษ (English)</option>
+                                <option value="coding">การเขียนโปรแกรม (Coding)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-rose-800 mb-1">🎯 วิชาที่อยากพัฒนา (45%)</label>
+                            <select id="reg-weakness" class="w-full px-3 py-2 rounded-xl border-2 border-rose-200 focus:border-rose-400 focus:outline-none text-xs sm:text-sm text-purple-950 bg-rose-50/40">
+                                <option value="english">ภาษาอังกฤษ (English)</option>
+                                <option value="calculus">แคลคูลัส (Calculus)</option>
+                                <option value="coding">การเขียนโปรแกรม (Coding)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-purple-900 mb-1">อีเมลราชสำนัก</label>
+                            <input type="email" id="reg-email" required placeholder="lily@royal.ac.th" class="w-full px-3.5 py-2 rounded-xl border-2 border-pink-200 focus:border-amber-400 focus:outline-none text-xs sm:text-sm text-purple-950">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-purple-900 mb-1">ตั้งรหัสผ่าน</label>
+                            <input type="password" id="reg-password" required placeholder="อย่างน้อย 4 ตัวอักษร" class="w-full px-3.5 py-2 rounded-xl border-2 border-pink-200 focus:border-amber-400 focus:outline-none text-xs sm:text-sm text-purple-950">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full btn-royal-pink py-3 rounded-2xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg cursor-pointer mt-2">
+                        <i class="fa-solid fa-wand-sparkles"></i>
+                        <span>สร้างโปรไฟล์และเข้าสู่ปราสาทแห่งการเรียนรู้</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- ตัวแอปพลิเคชันหลัก (MAIN APPLICATION SHELL - ซ่อนไว้จนกว่าจะ Login)   -->
+    <!-- =================================================================== -->
+    <div id="main-app-shell" class="hidden">
+
+    <!-- แถบนำทางด้านบน (Royal Header Navigation) -->
+    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b-2 border-pink-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+            <!-- โลโก้สถาบัน -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('dashboard')">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pink-500 via-purple-500 to-amber-400 flex items-center justify-center text-white shadow-md">
+                    <i class="fa-solid fa-crown text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold tracking-tight flex items-center gap-2">
+                        <span class="font-royal gold-text-gradient">PeerSync AI</span>
+                        <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-pink-100 text-pink-700 border border-pink-300">Royal Academy</span>
+                    </h1>
+                    <p class="text-[11px] text-purple-700 hidden sm:block">ผู้ช่วยสรุปบทเรียน & จับคู่ติวอัจฉริยะแห่งราชวิทยาลัย</p>
+                </div>
+            </div>
+            <!-- เมนูหลัก 5 แท็บ -->
+            <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2 bg-pink-50/90 p-1.5 rounded-2xl border border-pink-200">
+                <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn active px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>แดชบอร์ดเจ้าหญิง</span>
+                </button>
+                <button onclick="switchTab('library')" id="nav-library" class="nav-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 text-purple-800 hover:bg-pink-100 transition-all">
+                    <i class="fa-solid fa-book-bookmark text-amber-500"></i>
+                    <span>ห้องสมุดหลวง</span>
+                </button>
+                <button onclick="switchTab('lessons')" id="nav-lessons" class="nav-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 text-purple-800 hover:bg-pink-100 transition-all">
+                    <i class="fa-solid fa-book-open-reader"></i>
+                    <span>ห้องเรียน & สอบวัดระดับ</span>
+                    <span id="lesson-alert-dot" class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
+                </button>
+                <button onclick="switchTab('matching')" id="nav-matching" class="nav-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 text-purple-800 hover:bg-pink-100 transition-all">
+                    <i class="fa-solid fa-user-group"></i>
+                    <span>จับคู่ติว Skill-Swap</span>
+                </button>
+                <button onclick="switchTab('salon')" id="nav-salon" class="nav-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 text-purple-800 hover:bg-pink-100 transition-all">
+                    <i class="fa-solid fa-mug-hot"></i>
+                    <span>ห้องติว Royal Salon</span>
+                </button>
+            </nav>
+
+            <!-- โปรไฟล์ผู้ใช้งาน & ปุ่มออกจากระบบ -->
+            <div class="flex items-center gap-2.5">
+                <div class="hidden xl:flex items-center gap-2.5 bg-amber-50 px-3 py-1.5 rounded-2xl border border-amber-300">
+                    <i class="fa-solid fa-medal text-amber-500 text-base"></i>
+                    <div class="text-xs">
+                        <div class="text-amber-800 font-semibold">มงกุฎความสำเร็จ</div>
+                        <div class="text-amber-600 font-bold" id="header-crown-count">1 / 2 บทเรียน</div>
+                    </div>
+                </div>
+
+                <!-- ป้ายชื่อผู้ใช้ที่เข้าสู่ระบบ -->
+                <div class="flex items-center gap-2 bg-pink-50 px-3 py-1.5 rounded-2xl border border-pink-200">
+                    <span id="header-user-emoji" class="text-base">👸🏻</span>
+                    <span id="header-user-name" class="text-xs font-bold text-purple-950 max-w-[110px] truncate">เจ้าหญิงอัญญา</span>
+                </div>
+
+                <!-- ปุ่มออกจากระบบ (Logout) -->
+                <button onclick="logoutRoyalAccount()" title="ออกจากระบบ" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span class="hidden sm:inline">ออกจากระบบ</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- พื้นที่แสดงเนื้อหาหลัก (Main Content Container) -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 relative z-10">
+
+        <!-- =================================================================== -->
+        <!-- 1. แดชบอร์ดเจ้าหญิง & วิเคราะห์จุดแข็ง-จุดอ่อน (ROYAL DASHBOARD)       -->
+        <!-- =================================================================== -->
+        <section id="tab-dashboard" class="tab-section space-y-6">
+            <!-- แบนเนอร์ต้อนรับ -->
+            <div class="royal-card p-6 sm:p-8 bg-gradient-to-r from-pink-100/90 via-purple-100/80 to-amber-50/90 relative overflow-hidden">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-5">
+                        <!-- อวตารเจ้าหญิง -->
+                        <div class="relative">
+                            <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-pink-400 via-purple-400 to-amber-300 p-1 shadow-lg">
+                                <div class="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden">
+                                    <!-- SVG Princess Avatar -->
+                                    <svg viewBox="0 0 100 100" class="w-20 h-20">
+                                        <circle cx="50" cy="50" r="45" fill="#FDF2F8"/>
+                                        <!-- ผม -->
+                                        <path d="M22 55 C20 25, 80 25, 78 55 C82 75, 75 88, 70 88 L30 88 C25 88, 18 75, 22 55 Z" fill="#F59E0B"/>
+                                        <!-- ใบหน้า -->
+                                        <circle cx="50" cy="52" r="22" fill="#FFE4E6"/>
+                                        <!-- ดวงตา -->
+                                        <circle cx="42" cy="50" r="2.8" fill="#4A1D4E"/>
+                                        <circle cx="58" cy="50" r="2.8" fill="#4A1D4E"/>
+                                        <!-- แก้มชมพู -->
+                                        <ellipse cx="38" cy="56" rx="3.5" ry="2" fill="#F472B6" opacity="0.6"/>
+                                        <ellipse cx="62" cy="56" rx="3.5" ry="2" fill="#F472B6" opacity="0.6"/>
+                                        <!-- รอยยิ้ม -->
+                                        <path d="M46 58 Q50 62 54 58" stroke="#DB2777" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                        <!-- มงกุฎทอง -->
+                                        <path d="M35 30 L40 18 L50 26 L60 18 L65 30 Z" fill="#FBBF24" stroke="#D97706" stroke-width="1.5"/>
+                                        <circle cx="50" cy="24" r="2" fill="#EC4899"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <span class="absolute -bottom-1 -right-1 bg-amber-400 text-white text-xs font-bold px-2.5 py-0.5 rounded-full border-2 border-white shadow">
+                                Lv. 12
+                            </span>
+                        </div>
+
+                        <div>
+                            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 text-pink-700 text-xs font-semibold border border-pink-200 mb-2">
+                                <i class="fa-solid fa-sparkles text-amber-500"></i>
+                                <span>ยินดีต้อนรับสู่ราชวิทยาลัยแห่งปัญญา</span>
+                            </div>
+                            <h2 id="dashboard-user-name" class="text-2xl sm:text-3xl font-bold text-purple-950">เจ้าหญิงอัญญา (Princess Anya)</h2>
+                            <p id="dashboard-user-major" class="text-sm sm:text-base text-purple-800/90 mt-1">
+                                <i class="fa-solid fa-graduation-cap text-pink-600 mr-1"></i> คณะวิศวกรรมศาสตร์ ปี 2 • สายวิชาการคำนวณและเวทมนตร์โค้ด
+                            </p>
+                            <div class="flex flex-wrap justify-center sm:justify-start gap-2 mt-3" id="earned-badges-container">
+                                <span id="badge-primary-strength" class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold border border-amber-300 flex items-center gap-1">
+                                    <i class="fa-solid fa-crown text-amber-500"></i> ราชินีแคลคูลัส
+                                </span>
+                                <span id="badge-english" class="hidden px-3 py-1 rounded-full bg-pink-100 text-pink-800 text-xs font-semibold border border-pink-300 flex items-center gap-1">
+                                    <i class="fa-solid fa-feather-pointed text-pink-500"></i> นักปราชญ์ภาษาอังกฤษ
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ปุ่มเรียกใช้ AI วิเคราะห์จุดอ่อน -->
+                    <div class="flex flex-col items-center sm:items-end gap-2">
+                        <button onclick="runRoyalAIAnalysis()" class="btn-royal-gold px-6 py-3.5 rounded-2xl font-semibold text-sm sm:text-base flex items-center gap-2.5 cursor-pointer">
+                            <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+                            <span>ให้ PeerSync AI วิเคราะห์จุดอ่อน & แนะนำคู่ติว</span>
+                        </button>
+                        <span class="text-xs text-purple-700/75">อัปเดตข้อมูลจากผลแบบทดสอบล่าสุดแบบ Real-time</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- กล่องผลวิเคราะห์ของ AI (แสดงเมื่อกดปุ่ม หรือแสดงค่าเริ่มต้น) -->
+            <div id="ai-analysis-box" class="royal-card p-6 border-2 border-amber-300 bg-gradient-to-r from-amber-50/90 to-pink-50/90">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-pink-500 text-white flex items-center justify-center shrink-0 shadow-md">
+                        <i class="fa-solid fa-robot text-xl"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-lg font-bold text-amber-900 flex items-center gap-2">
+                            <span>คำพยากรณ์และคำแนะนำจาก PeerSync AI</span>
+                            <span class="text-xs bg-amber-200 text-amber-900 px-2 py-0.5 rounded-full">AI Smart Insight</span>
+                        </h3>
+                        <p id="ai-insight-text" class="text-sm sm:text-base text-purple-900 mt-1.5 leading-relaxed">
+                            “ทูลเจ้าหญิงอัญญา... จากการวิเคราะห์พลังความรู้พบว่า พระองค์ทรงเชี่ยวชาญด้าน <b>แคลคูลัส (92%)</b> อย่างหาตัวจับยาก แต่พลังด้าน <b>ภาษาอังกฤษเพื่อการสื่อสาร (45%)</b> ยังอยู่ในเกณฑ์ต้องเร่งฟื้นฟูเพคะ! หม่อมฉันขอแนะนำให้พระองค์เข้าศึกษา <b>บทที่ 1: English Grammar & Tenses</b> และทำแบบทดสอบให้ผ่าน 80% หรือจับคู่ติวกับ <b>เจ้าชายลีโอ</b> ผู้เชี่ยวชาญด้านภาษาอังกฤษเพคะ”
+                        </p>
+                        <div class="flex flex-wrap gap-3 mt-4">
+                            <button onclick="openLessonDirectly('english')" class="btn-royal-pink px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5">
+                                <i class="fa-solid fa-book-open"></i>
+                                <span>ไปทบทวนบทเรียนภาษาอังกฤษทันที</span>
+                            </button>
+                            <button onclick="switchTab('matching')" class="bg-white hover:bg-purple-50 text-purple-800 border border-purple-300 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-handshake"></i>
+                                <span>ดูรายชื่อคู่ติวที่แนะนำ</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- กราฟและแถบพลังความรู้ (Royal Skill Bars) -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- คอลัมน์ซ้าย-กลาง: แถบพลังความรู้ -->
+                <div class="lg:col-span-2 royal-card p-6 space-y-5">
+                    <div class="flex items-center justify-between border-b border-pink-100 pb-3">
+                        <h3 class="text-lg font-bold text-purple-950 flex items-center gap-2">
+                            <i class="fa-solid fa-chart-bar text-pink-500"></i>
+                            <span>แถบพลังความรู้ประจำพระองค์ (Royal Skill Bars)</span>
+                        </h3>
+                        <span class="text-xs text-purple-600 font-medium">เกณฑ์มาตรฐานราชสำนัก: 80%</span>
+                    </div>
+
+                    <!-- วิชาที่ 1: แคลคูลัส -->
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="font-semibold text-purple-950 flex items-center gap-2">
+                                <i class="fa-solid fa-square-root-variable text-emerald-500"></i>
+                                แคลคูลัส (Calculus & Derivatives)
+                                <span id="skill-calc-tag" class="px-2 py-0.5 text-xs rounded-full bg-emerald-100 text-emerald-700 font-bold">จุดแข็ง (Strength)</span>
+                            </span>
+                            <span id="skill-calc-text" class="font-bold text-emerald-600">92%</span>
+                        </div>
+                        <div class="w-full h-4 bg-pink-100 rounded-full overflow-hidden p-0.5 border border-pink-200">
+                            <div id="skill-calc-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 to-teal-500 transition-all duration-700" style="width: 92%"></div>
+                        </div>
+                    </div>
+
+                    <!-- วิชาที่ 2: ภาษาอังกฤษ (จุดอ่อนที่จะอัปเกรดเมื่อสอบผ่าน!) -->
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="font-semibold text-purple-950 flex items-center gap-2">
+                                <i class="fa-solid fa-language text-pink-500"></i>
+                                ภาษาอังกฤษเพื่อการสื่อสาร (English Communication)
+                                <span id="skill-eng-tag" class="px-2 py-0.5 text-xs rounded-full bg-rose-100 text-rose-700 font-bold animate-pulse">จุดอ่อน - ต้องพัฒนา</span>
+                            </span>
+                            <span id="skill-eng-text" class="font-bold text-rose-600">45%</span>
+                        </div>
+                        <div class="w-full h-4 bg-pink-100 rounded-full overflow-hidden p-0.5 border border-pink-200">
+                            <div id="skill-eng-bar" class="h-full rounded-full bg-gradient-to-r from-rose-400 to-pink-500 transition-all duration-700" style="width: 45%"></div>
+                        </div>
+                    </div>
+
+                    <!-- วิชาที่ 3: การเขียนโปรแกรม -->
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="font-semibold text-purple-950 flex items-center gap-2">
+                                <i class="fa-solid fa-laptop-code text-purple-500"></i>
+                                การเขียนโปรแกรม (Algorithm & Coding)
+                                <span id="skill-code-tag" class="px-2 py-0.5 text-xs rounded-full bg-purple-100 text-purple-700 font-bold">เกณฑ์ดี</span>
+                            </span>
+                            <span id="skill-code-text" class="font-bold text-purple-600">78%</span>
+                        </div>
+                        <div class="w-full h-4 bg-pink-100 rounded-full overflow-hidden p-0.5 border border-pink-200">
+                            <div id="skill-code-bar" class="h-full rounded-full bg-gradient-to-r from-purple-400 to-indigo-500 transition-all duration-700" style="width: 78%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- คอลัมน์ขวา: สถิติการเรียนรู้ -->
+                <div class="royal-card p-6 flex flex-col justify-between bg-gradient-to-b from-white to-purple-50/60">
+                    <div>
+                        <h3 class="text-lg font-bold text-purple-950 flex items-center gap-2 border-b border-pink-100 pb-3">
+                            <i class="fa-solid fa-gem text-amber-500"></i>
+                            <span>ภารกิจประจำวันของเจ้าหญิง</span>
+                        </h3>
+                        <ul class="mt-4 space-y-3 text-sm">
+                            <li class="flex items-center justify-between p-3 rounded-xl bg-white border border-pink-100">
+                                <span class="flex items-center gap-2 text-purple-900">
+                                    <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                                    <span>ผ่านบทเรียนแคลคูลัส</span>
+                                </span>
+                                <span class="text-xs font-bold text-emerald-600">สำเร็จแล้ว</span>
+                            </li>
+                            <li id="mission-eng-item" class="flex items-center justify-between p-3 rounded-xl bg-rose-50/70 border border-rose-200">
+                                <span class="flex items-center gap-2 text-rose-900 font-medium">
+                                    <i id="mission-eng-icon" class="fa-solid fa-lock text-rose-500"></i>
+                                    <span>สอบผ่าน English Grammar (≥80%)</span>
+                                </span>
+                                <span id="mission-eng-status" class="text-xs font-bold text-rose-600">รอดำเนินการ</span>
+                            </li>
+                            <li id="mission-swap-item" class="flex items-center justify-between p-3 rounded-xl bg-purple-50/70 border border-purple-200">
+                                <span class="flex items-center gap-2 text-purple-900 font-medium">
+                                    <i id="mission-swap-icon" class="fa-solid fa-user-plus text-purple-500"></i>
+                                    <span>จับคู่ติวแลกเปลี่ยนความรู้</span>
+                                </span>
+                                <span id="mission-swap-status" class="text-xs font-bold text-purple-600">แนะนำ</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-pink-100 text-center">
+                        <p class="text-xs text-purple-700 mb-2">“ความรู้คือมงกุฎที่งดงามที่สุดของเจ้าหญิง”</p>
+                        <button onclick="switchTab('lessons')" class="w-full btn-royal-pink py-2.5 rounded-xl text-sm font-semibold">
+                            เข้าสู่ห้องเรียนและแบบทดสอบ <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- 1.5 ห้องสมุดหลวง (ROYAL LIBRARY - ชั้นหนังสือแต่ละวิชา)               -->
+        <!-- =================================================================== -->
+        <section id="tab-library" class="tab-section hidden space-y-6">
+            <!-- แบนเนอร์หัวข้อห้องสมุดหลวง -->
+            <div class="royal-card p-6 sm:p-8 bg-gradient-to-r from-amber-50/90 via-pink-100/85 to-purple-100/85 border-2 border-amber-300">
+                <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 text-amber-800 text-xs font-bold border border-amber-300 mb-2">
+                            <i class="fa-solid fa-sparkles text-amber-500"></i>
+                            <span>หอสมุดแห่งราชวิทยาลัย • คลังตำราอ่านง่ายสไตล์เจ้าหญิง</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-purple-950 flex items-center gap-2.5">
+                            <i class="fa-solid fa-book-bookmark text-pink-600"></i>
+                            <span>ห้องสมุดหลวง (Royal Library)</span>
+                        </h2>
+                        <p class="text-sm sm:text-base text-purple-800 mt-1">
+                            เลือกหยิบตำราแต่ละรายวิชาขึ้นมาอ่านได้ตามใจชอบ มีสรุปสั้นเข้าใจง่าย พร้อมให้ <b>PeerSync AI</b> สรุปส่งเข้าสมุดโน้ตห้องติวได้ทันทีเพคะ!
+                        </p>
+                    </div>
+
+                    <!-- ช่องค้นหาหนังสือ -->
+                    <div class="w-full lg:w-80 relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-pink-500"></i>
+                        <input type="text" id="library-search-input" oninput="filterLibraryBooks()" placeholder="ค้นหาชื่อหนังสือ หรือเนื้อหา..." class="w-full pl-11 pr-4 py-3 rounded-2xl bg-white border-2 border-pink-200 focus:border-amber-400 focus:outline-none text-sm text-purple-950 shadow-sm">
+                    </div>
+                </div>
+
+                <!-- แถบปุ่มกรองหมวดหมู่วิชา -->
+                <div class="flex flex-wrap items-center gap-2 mt-6 pt-4 border-t border-pink-200/70">
+                    <span class="text-xs font-bold text-purple-800 mr-1"><i class="fa-solid fa-filter text-pink-500 mr-1"></i>หมวดหมู่วิชา:</span>
+                    <button onclick="setLibraryCategory('all')" id="cat-btn-all" class="lib-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow transition cursor-pointer">
+                        ทั้งหมด (7 เล่ม)
+                    </button>
+                    <button onclick="setLibraryCategory('calculus')" id="cat-btn-calculus" class="lib-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-purple-800 border border-pink-200 hover:bg-pink-50 transition cursor-pointer">
+                        📐 แคลคูลัส (Calculus)
+                    </button>
+                    <button onclick="setLibraryCategory('english')" id="cat-btn-english" class="lib-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-purple-800 border border-pink-200 hover:bg-pink-50 transition cursor-pointer">
+                        🌸 ภาษาอังกฤษ (English)
+                    </button>
+                    <button onclick="setLibraryCategory('coding')" id="cat-btn-coding" class="lib-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-purple-800 border border-pink-200 hover:bg-pink-50 transition cursor-pointer">
+                        💻 การเขียนโปรแกรม (Coding)
+                    </button>
+                    <button onclick="setLibraryCategory('science')" id="cat-btn-science" class="lib-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-purple-800 border border-pink-200 hover:bg-pink-50 transition cursor-pointer">
+                        🔭 วิทยาศาสตร์ & ตรรกศาสตร์
+                    </button>
+                </div>
+            </div>
+
+            <!-- ชั้นวางหนังสือ (Bookshelf Grid) -->
+            <div id="library-books-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- การ์ดหนังสือจะถูกสร้างด้วย JavaScript -->
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- 2. ระบบเรียนบทเรียน & แบบทดสอบหลังเรียน (ROYAL LESSONS & GATEKEEPER)   -->
+        <!-- =================================================================== -->
+        <section id="tab-lessons" class="tab-section hidden space-y-6">
+            <!-- หัวข้อส่วนบทเรียน -->
+            <div class="royal-card p-6 flex flex-col sm:flex-row items-center justify-between gap-4 bg-gradient-to-r from-purple-100/80 to-pink-100/80">
+                <div>
+                    <h2 class="text-2xl font-bold text-purple-950 flex items-center gap-2">
+                        <i class="fa-solid fa-scroll text-amber-500"></i>
+                        <span>หอสมุดหลวงและลานทดสอบปัญญา (Royal Academy Lessons)</span>
+                    </h2>
+                    <p class="text-sm text-purple-800 mt-1">
+                        ศึกษาตำราสรุปให้เข้าใจ จากนั้นทำแบบทดสอบหลังเรียนให้ได้คะแนน <b>80% ขึ้นไป</b> เพื่อปลดล็อกมงกุฎความสำเร็จ!
+                    </p>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="selectLesson('english')" id="btn-select-english" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-pink-600 text-white shadow transition">
+                        บทที่ 1: English Grammar <span id="badge-lock-eng" class="ml-1 text-xs bg-white/20 px-1.5 py-0.5 rounded">จุดอ่อน</span>
+                    </button>
+                    <button onclick="selectLesson('calculus')" id="btn-select-calculus" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-purple-800 border border-purple-200 hover:bg-purple-50 transition">
+                        บทที่ 2: Calculus Derivatives <span class="ml-1 text-xs text-emerald-600"><i class="fa-solid fa-check-circle"></i></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- โหมด 2.1: โหมดอ่านเนื้อหาสรุป (Royal Study Scroll) -->
+            <div id="lesson-study-view" class="royal-card p-6 sm:p-8 border-2 border-amber-300 relative">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-pink-100 pb-4 mb-6">
+                    <div>
+                        <span id="study-category-badge" class="px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">
+                            วิชาแนะนำเร่งด่วน • ภาษาอังกฤษเพื่อการสื่อสาร
+                        </span>
+                        <h3 id="study-title" class="text-xl sm:text-2xl font-bold text-purple-950 mt-2">
+                            บทที่ 1: คัมภีร์เจาะลึก English Grammar & Tenses สำคัญ
+                        </h3>
+                    </div>
+                    <div id="study-status-pill" class="px-4 py-1.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold border border-amber-300 flex items-center gap-1.5">
+                        <i class="fa-solid fa-lock"></i>
+                        <span>สถานะ: ยังไม่ผ่านการทดสอบ (ต้องได้ ≥ 80%)</span>
+                    </div>
+                </div>
+
+                <!-- เนื้อหาบทเรียน (Dynamic Content) -->
+                <div id="study-content-body" class="space-y-4 text-purple-950 leading-relaxed text-sm sm:text-base">
+                    <!-- จะถูกเติมด้วย JS -->
+                </div>
+
+                <!-- ปุ่มไปทำแบบทดสอบหลังเรียน -->
+                <div class="mt-8 pt-6 border-t-2 border-pink-100 flex flex-col sm:flex-row items-center justify-between gap-4 bg-pink-50/70 p-5 rounded-2xl">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-amber-400 text-white flex items-center justify-center shrink-0 shadow">
+                            <i class="fa-solid fa-feather-pointed"></i>
+                        </div>
+                        <div class="text-xs sm:text-sm">
+                            <div class="font-bold text-purple-950">เจ้าหญิงอ่านตำราสรุปครบถ้วนแล้วใช่ไหมเพคะ?</div>
+                            <div class="text-purple-700">หากพร้อมแล้ว เชิญเข้าสู่การทดสอบหลังเรียน (4 ข้อ ต้องถูกอย่างน้อย 4 ข้อ หรือ ≥80%)</div>
+                        </div>
+                    </div>
+                    <button onclick="startPostTest()" class="w-full sm:w-auto btn-royal-gold px-6 py-3 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-file-signature"></i>
+                        <span>ทำแบบทดสอบหลังเรียน (Post-Test)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- โหมด 2.2: แบบทดสอบหลังเรียน (Post-Test Quiz) -->
+            <div id="lesson-quiz-view" class="hidden royal-card p-6 sm:p-8 border-2 border-purple-300">
+                <div class="flex items-center justify-between border-b border-pink-100 pb-4 mb-6">
+                    <div>
+                        <span class="text-xs font-bold text-pink-600 uppercase tracking-wider">Royal Post-Test Examination</span>
+                        <h3 id="quiz-title" class="text-xl sm:text-2xl font-bold text-purple-950 mt-1">แบบทดสอบหลังเรียน</h3>
+                    </div>
+                    <button onclick="backToStudyScroll()" class="text-xs sm:text-sm text-purple-700 hover:text-pink-600 font-semibold flex items-center gap-1 bg-pink-50 px-3 py-1.5 rounded-xl border border-pink-200">
+                        <i class="fa-solid fa-arrow-left"></i> กลับไปอ่านเนื้อหาก่อน
+                    </button>
+                </div>
+
+                <!-- รายการคำถาม -->
+                <form id="quiz-form" class="space-y-6">
+                    <div id="quiz-questions-container" class="space-y-6">
+                        <!-- คำถามถูกสร้างโดย JS -->
+                    </div>
+
+                    <div class="pt-4 border-t border-pink-100 flex justify-end">
+                        <button type="button" onclick="submitPostTest()" class="btn-royal-pink px-8 py-3.5 rounded-2xl font-bold text-base flex items-center gap-2 shadow-lg cursor-pointer">
+                            <i class="fa-solid fa-wand-sparkles"></i>
+                            <span>ส่งคำตอบและตรวจคะแนนทันที</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- โหมด 2.3: ผลลัพธ์การสอบ (Pass/Fail Gatekeeper Modal/Card) -->
+            <div id="lesson-result-view" class="hidden royal-card p-8 text-center border-4 transition-all">
+                <!-- แสดงผลกรณีผ่าน หรือ ไม่ผ่าน -->
+                <div id="result-content"></div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- 3. ระบบจับคู่ติวอัจฉริยะ Skill-Swap (ROYAL PEER MATCHING)             -->
+        <!-- =================================================================== -->
+        <section id="tab-matching" class="tab-section hidden space-y-6">
+            <div class="royal-card p-6 bg-gradient-to-r from-pink-100/90 via-purple-100/80 to-amber-50/90">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-purple-950 flex items-center gap-2">
+                            <i class="fa-solid fa-heart-circle-bolt text-pink-500"></i>
+                            <span>ระบบจับคู่ติวอัจฉริยะ Skill-Swap</span>
+                        </h2>
+                        <p class="text-sm text-purple-800 mt-1">
+                            PeerSync AI คัดเลือกสหายร่วมราชวิทยาลัยที่มี <b>จุดแข็งตรงกับจุดอ่อนของเจ้าหญิง</b> และมีเวลาว่างตรงกันเพคะ
+                        </p>
+                    </div>
+                    <div class="bg-white/90 px-4 py-2.5 rounded-2xl border border-pink-200 text-xs sm:text-sm">
+                        <span class="text-purple-700">เงื่อนไขการจับคู่ของเจ้าหญิง:</span>
+                        <div class="font-bold text-pink-600 mt-0.5">
+                            ต้องการเรียน: <span class="underline">ภาษาอังกฤษ</span> ⇄ พร้อมสอน: <span class="underline text-emerald-600">แคลคูลัส</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- การ์ดคู่ติวแนะนำ -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- คู่ติวคนที่ 1: เจ้าชายลีโอ (Perfect Match 98%) -->
+                <div class="royal-card p-6 flex flex-col justify-between border-2 border-amber-300 relative overflow-hidden">
+                    <div class="absolute top-3 right-3 bg-gradient-to-r from-amber-400 to-pink-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+                        <i class="fa-solid fa-sparkles mr-1"></i> Match 98%
+                    </div>
+
+                    <div>
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-blue-400 to-purple-500 p-0.5 shadow">
+                                <div class="w-full h-full rounded-full bg-white flex items-center justify-center text-2xl">
+                                    🤴🏻
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-purple-950">เจ้าชายลีโอ (Prince Leo)</h3>
+                                <p class="text-xs text-purple-700">คณะอักษรศาสตร์อินเตอร์ • ปี 2</p>
+                                <span class="inline-flex items-center gap-1 text-xs text-emerald-600 font-semibold mt-1">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span> ว่างตรงกัน (14:00 - 16:00 น.)
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2.5 bg-pink-50/70 p-3.5 rounded-2xl border border-pink-100 text-xs">
+                            <div class="flex justify-between items-center">
+                                <span class="text-purple-800 font-medium"><i class="fa-solid fa-star text-amber-500 mr-1"></i>จุดแข็ง (พร้อมติวให้คุณ):</span>
+                                <span class="font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">ภาษาอังกฤษ 95%</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-purple-800 font-medium"><i class="fa-solid fa-book-open text-pink-500 mr-1"></i>จุดอ่อน (อยากให้คุณช่วย):</span>
+                                <span class="font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-full">แคลคูลัส 48%</span>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-purple-800/80 mt-3 italic">
+                            “สวัสดีครับเจ้าหญิงอัญญา ผมช่วยติว Grammar และ Speaking ให้ได้เต็มที่เลยครับ แลกกับช่วยสอนแคลคูลัสเรื่องอนุพันธ์ให้ผมหน่อยนะครับ!”
+                        </p>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-pink-100">
+                        <button onclick="requestSkillSwap('เจ้าชายลีโอ (Prince Leo)', 'ภาษาอังกฤษ ⇄ แคลคูลัส')" id="btn-swap-leo" class="w-full btn-royal-gold py-3 rounded-xl text-sm font-bold flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span>ส่งคำเชิญแลกเปลี่ยนความรู้ (Request Skill-Swap)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- คู่ติวคนที่ 2: เลดี้คลาร่า (Match 92%) -->
+                <div class="royal-card p-6 flex flex-col justify-between relative">
+                    <div class="absolute top-3 right-3 bg-purple-100 text-purple-800 text-xs font-bold px-3 py-1 rounded-full border border-purple-200">
+                        Match 92%
+                    </div>
+
+                    <div>
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-pink-400 to-rose-500 p-0.5 shadow">
+                                <div class="w-full h-full rounded-full bg-white flex items-center justify-center text-2xl">
+                                    👸🏼
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-purple-950">เลดี้คลาร่า (Lady Clara)</h3>
+                                <p class="text-xs text-purple-700">คณะนิเทศศาสตร์ • ปี 2</p>
+                                <span class="inline-flex items-center gap-1 text-xs text-emerald-600 font-semibold mt-1">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span> ว่างตรงกัน (15:00 - 17:30 น.)
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2.5 bg-purple-50/70 p-3.5 rounded-2xl border border-purple-100 text-xs">
+                            <div class="flex justify-between items-center">
+                                <span class="text-purple-800 font-medium"><i class="fa-solid fa-star text-amber-500 mr-1"></i>จุดแข็ง (พร้อมติวให้คุณ):</span>
+                                <span class="font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">ภาษาอังกฤษ 91%</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-purple-800 font-medium"><i class="fa-solid fa-book-open text-pink-500 mr-1"></i>จุดอ่อน (อยากให้คุณช่วย):</span>
+                                <span class="font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-full">แคลคูลัส 52%</span>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-purple-800/80 mt-3 italic">
+                            “ยินดีที่ได้รู้จักค่ะเจ้าหญิง! เรามีชีทสรุป Tenses น่ารักๆ เยอะเลย มาติวด้วยกันที่ Royal Salon นะคะ”
+                        </p>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-pink-100">
+                        <button onclick="requestSkillSwap('เลดี้คลาร่า (Lady Clara)', 'ภาษาอังกฤษ ⇄ แคลคูลัส')" class="w-full btn-royal-pink py-3 rounded-xl text-sm font-bold flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>ส่งคำเชิญแลกเปลี่ยนความรู้ (Request Skill-Swap)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- คู่ติวคนที่ 3: ดยุกอาเธอร์ (Match 86%) -->
+                <div class="royal-card p-6 flex flex-col justify-between relative">
+                    <div class="absolute top-3 right-3 bg-pink-100 text-pink-800 text-xs font-bold px-3 py-1 rounded-full border border-pink-200">
+                        Match 86%
+                    </div>
+
+                    <div>
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-amber-400 to-purple-500 p-0.5 shadow">
+                                <div class="w-full h-full rounded-full bg-white flex items-center justify-center text-2xl">
+                                    🤵🏻
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-purple-950">ดยุกอาเธอร์ (Duke Arthur)</h3>
+                                <p class="text-xs text-purple-700">คณะรัฐศาสตร์และการทูต • ปี 3</p>
+                                <span class="inline-flex items-center gap-1 text-xs text-amber-600 font-semibold mt-1">
+                                    <i class="fa-regular fa-clock"></i> ว่างช่วงเย็น (18:00 - 20:00 น.)
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2.5 bg-amber-50/70 p-3.5 rounded-2xl border border-amber-100 text-xs">
+                            <div class="flex justify-between items-center">
+                                <span class="text-purple-800 font-medium"><i class="fa-solid fa-star text-amber-500 mr-1"></i>จุดแข็ง (พร้อมติวให้คุณ):</span>
+                                <span class="font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">ภาษาอังกฤษ 94%</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-purple-800 font-medium"><i class="fa-solid fa-book-open text-pink-500 mr-1"></i>จุดอ่อน (อยากให้คุณช่วย):</span>
+                                <span class="font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-full">การเขียนโปรแกรม 55%</span>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-purple-800/80 mt-3 italic">
+                            “ผมถนัดการเขียน Essay และการสื่อสารทางการครับ อยากให้เจ้าหญิงช่วยแนะนำพื้นฐาน Coding ให้หน่อยครับ”
+                        </p>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-pink-100">
+                        <button onclick="requestSkillSwap('ดยุกอาเธอร์ (Duke Arthur)', 'ภาษาอังกฤษ ⇄ Coding')" class="w-full bg-white hover:bg-pink-50 text-pink-700 border-2 border-pink-300 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition cursor-pointer">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>ส่งคำเชิญแลกเปลี่ยนความรู้</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- 4. ห้องติวออนไลน์ Co-working Space (ROYAL STUDY SALON)               -->
+        <!-- =================================================================== -->
+        <section id="tab-salon" class="tab-section hidden space-y-6">
+            <!-- แถบสถานะห้องติว -->
+            <div class="royal-card p-5 bg-gradient-to-r from-purple-900 via-pink-900 to-purple-950 text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-400/20 border border-amber-300 flex items-center justify-center text-amber-300 text-xl">
+                        <i class="fa-solid fa-castle"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h2 class="text-lg sm:text-xl font-bold text-amber-200">ห้องติวหลวง Royal Study Salon</h2>
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/30 border border-emerald-400 text-emerald-200 text-xs">
+                                <i class="fa-solid fa-circle text-[8px] mr-1 animate-ping"></i> Live Co-working
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-pink-200 mt-0.5">
+                            คู่ติวปัจจุบัน: <b id="active-partner-name" class="text-amber-300">เจ้าชายลีโอ (Prince Leo)</b> • หัวข้อ: <span id="active-swap-topic">ภาษาอังกฤษ ⇄ แคลคูลัส</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 text-xs bg-white/10 px-3.5 py-2 rounded-xl border border-white/20">
+                    <!-- คู่ติวปัจจุบันในห้องติว -->
+                    <span class="px-2 py-0.5 rounded-full bg-pink-500 text-white font-semibold" id="salon-self-pill">👸🏻 เจ้าหญิงอัญญา</span>
+                    <span id="partner-pill" class="px-2 py-0.5 rounded-full bg-amber-500 text-white font-semibold">🤴🏻 เจ้าชายลีโอ</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- ซ้าย (5 คอลัมน์): นาฬิกาจับเวลา Pomodoro สไตล์เจ้าหญิง -->
+                <div class="lg:col-span-5 royal-card p-6 flex flex-col items-center justify-between text-center bg-gradient-to-b from-white via-pink-50/60 to-purple-50/70">
+                    <div class="w-full">
+                        <div class="flex items-center justify-between border-b border-pink-100 pb-3 mb-4">
+                            <h3 class="font-bold text-purple-950 flex items-center gap-2">
+                                <i class="fa-solid fa-hourglass-half text-pink-500"></i>
+                                <span>นาฬิกาเวทมนตร์ Pomodoro</span>
+                            </h3>
+                            <span id="pomo-mode-badge" class="px-3 py-1 rounded-full bg-pink-100 text-pink-700 text-xs font-bold">
+                                โหมดตั้งใจอ่าน (25 นาที)
+                            </span>
+                        </div>
+
+                        <!-- ปุ่มสลับโหมด 25 นาที / พัก 5 นาที -->
+                        <div class="flex justify-center gap-2 mb-6">
+                            <button onclick="setPomodoroMode('focus')" id="btn-mode-focus" class="px-4 py-1.5 rounded-xl text-xs font-bold bg-pink-600 text-white shadow transition">
+                                <i class="fa-solid fa-book-sparkles mr-1"></i> อ่านหนังสือ (25:00)
+                            </button>
+                            <button onclick="setPomodoroMode('break')" id="btn-mode-break" class="px-4 py-1.5 rounded-xl text-xs font-bold bg-purple-100 text-purple-800 hover:bg-purple-200 transition">
+                                <i class="fa-solid fa-mug-saucer mr-1"></i> จิบน้ำชาพักผ่อน (05:00)
+                            </button>
+                        </div>
+
+                        <!-- วงแหวนนาฬิกามงกุฎ -->
+                        <div class="relative w-56 h-56 mx-auto my-4 flex items-center justify-center rounded-full bg-white shadow-inner border-8 border-pink-200">
+                            <div class="absolute -top-5 text-3xl text-amber-400 drop-shadow animate-bounce">
+                                <i class="fa-solid fa-crown"></i>
+                            </div>
+                            <div>
+                                <div id="pomodoro-display" class="text-5xl font-bold font-royal text-purple-950 tracking-wider">
+                                    25:00
+                                </div>
+                                <p id="pomodoro-status-text" class="text-xs text-pink-600 font-medium mt-2">
+                                    พร้อมเริ่มช่วงเวลาแห่งปัญญาเพคะ
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ปุ่มควบคุม Start / Pause / Reset -->
+                    <div class="w-full space-y-3 mt-4">
+                        <div class="flex items-center justify-center gap-3">
+                            <button onclick="startPomodoro()" id="btn-pomo-start" class="btn-royal-gold px-6 py-2.5 rounded-xl font-bold text-sm flex items-center gap-1.5 cursor-pointer">
+                                <i class="fa-solid fa-play"></i> เริ่มจับเวลา
+                            </button>
+                            <button onclick="pausePomodoro()" class="bg-purple-100 hover:bg-purple-200 text-purple-900 px-5 py-2.5 rounded-xl font-bold text-sm flex items-center gap-1.5 transition cursor-pointer">
+                                <i class="fa-solid fa-pause"></i> พักชั่วคราว
+                            </button>
+                            <button onclick="resetPomodoro()" class="bg-white hover:bg-pink-50 text-pink-700 border border-pink-200 px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-1.5 transition cursor-pointer">
+                                <i class="fa-solid fa-rotate-right"></i> รีเซ็ต
+                            </button>
+                        </div>
+                        <button onclick="simulateTimerFinish()" class="text-xs text-purple-500 hover:text-pink-600 underline">
+                            (ทดสอบเสียงกระดิ่งแจ้งเตือนเมื่อหมดเวลา)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ขวา (7 คอลัมน์): กระดานแชร์โน้ตสรุปแบบ Real-time (Shared Magic Grimoire) -->
+                <div class="lg:col-span-7 royal-card p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-pink-100 pb-3 mb-4">
+                            <h3 class="font-bold text-purple-950 flex items-center gap-2 text-lg">
+                                <i class="fa-solid fa-book-journal-whills text-amber-500"></i>
+                                <span>สมุดบันทึกเวทมนตร์ร่วมกัน (Shared Magic Notes)</span>
+                            </h3>
+                            <span class="text-xs bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full font-semibold">
+                                <i class="fa-solid fa-cloud-arrow-up mr-1"></i> ซิงค์กับคู่ติวอัตโนมัติ
+                            </span>
+                        </div>
+
+                        <!-- แถบเครื่องมือโน้ต & ปุ่ม AI สรุป -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 bg-pink-50/80 p-2.5 rounded-xl border border-pink-200">
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="insertHighlightTemplate()" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-semibold flex items-center gap-1 transition">
+                                    <i class="fa-solid fa-highlighter text-amber-600"></i> ไฮไลต์จุดสำคัญ
+                                </button>
+                                <button onclick="addPartnerNoteSimulation()" class="px-3 py-1.5 rounded-lg bg-purple-100 hover:bg-purple-200 text-purple-900 text-xs font-semibold flex items-center gap-1 transition">
+                                    <i class="fa-solid fa-comment-dots text-purple-600"></i> จำลองคู่ติวพิมพ์โน้ต
+                                </button>
+                            </div>
+                            <button onclick="summarizeNotesWithAI()" class="btn-royal-pink px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 shadow cursor-pointer">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                <span>ให้ PeerSync AI ช่วยสรุปโน้ตสั้นๆ</span>
+                            </button>
+                        </div>
+
+                        <!-- พื้นที่พิมพ์โน้ต -->
+                        <textarea id="shared-notes-area" rows="8" class="w-full p-4 rounded-2xl border-2 border-pink-200 focus:border-purple-400 focus:outline-none bg-white/95 text-purple-950 text-sm leading-relaxed shadow-inner" placeholder="พิมพ์สรุปบทเรียนร่วมกับคู่ติวที่นี่..."></textarea>
+
+                        <!-- กล่องแสดงผลลัพธ์สรุปจาก AI -->
+                        <div id="ai-note-summary-box" class="hidden mt-4 p-4 rounded-2xl bg-gradient-to-r from-amber-50 to-pink-50 border-2 border-amber-300">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold text-amber-900 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-sparkles text-amber-500"></i>
+                                    สรุปใจความสำคัญโดย PeerSync AI (Royal Bullet Points)
+                                </span>
+                                <button onclick="document.getElementById('ai-note-summary-box').classList.add('hidden')" class="text-xs text-purple-500 hover:text-rose-600">
+                                    <i class="fa-solid fa-xmark"></i> ปิด
+                                </button>
+                            </div>
+                            <ul id="ai-note-bullets" class="list-disc list-inside text-xs sm:text-sm text-purple-950 space-y-1.5">
+                                <!-- Bullet points ถูกสร้างที่นี่ -->
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- ส่วนเพิ่มโน้ตการ์ดด้านล่าง -->
+                    <div class="mt-4 pt-3 border-t border-pink-100 flex items-center justify-between text-xs text-purple-700">
+                        <span>อัปเดตล่าสุด: <span id="note-last-saved">เมื่อสักครู่</span></span>
+                        <button onclick="saveNoteToast()" class="text-pink-600 hover:text-pink-800 font-bold flex items-center gap-1 cursor-pointer">
+                            <i class="fa-solid fa-floppy-disk"></i> บันทึกลงคลังตำราส่วนตัว
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    </div> <!-- ปิด main-app-shell -->
+
+    <!-- =================================================================== -->
+    <!-- หน้าต่างเปิดอ่านหนังสือแบบโต้ตอบ (ROYAL BOOK READER MODAL)            -->
+    <!-- =================================================================== -->
+    <div id="royal-book-reader-modal" class="fixed inset-0 z-50 hidden bg-purple-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+        <div class="bg-white border-4 border-amber-300 rounded-3xl shadow-2xl w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden">
+            <!-- ส่วนหัวหนังสือ -->
+            <div class="p-4 sm:p-6 bg-gradient-to-r from-pink-100 via-purple-100 to-amber-50 border-b-2 border-pink-200 flex items-start justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                    <div id="reader-book-icon" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white border-2 border-amber-300 flex items-center justify-center text-2xl sm:text-3xl shadow-sm shrink-0">
+                        📖
+                    </div>
+                    <div>
+                        <span id="reader-book-subject" class="px-2.5 py-0.5 rounded-full bg-pink-200/80 text-pink-800 text-xs font-bold">
+                            หมวดวิชา
+                        </span>
+                        <h3 id="reader-book-title" class="text-lg sm:text-xl font-bold text-purple-950 mt-1">
+                            ชื่อหนังสือ
+                        </h3>
+                    </div>
+                </div>
+                <button onclick="closeBookReader()" class="w-9 h-9 rounded-full bg-white hover:bg-rose-100 text-purple-800 hover:text-rose-600 border border-pink-200 flex items-center justify-center transition cursor-pointer shrink-0">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- แถบเลือกบท / หน้าของหนังสือ -->
+            <div class="px-4 sm:px-6 py-2.5 bg-pink-50/80 border-b border-pink-100 flex flex-wrap items-center justify-between gap-2">
+                <div id="reader-chapter-tabs" class="flex flex-wrap gap-1.5">
+                    <!-- ปุ่มเลือกหน้า 1, 2, 3 -->
+                </div>
+                <span id="reader-page-indicator" class="text-xs font-bold text-purple-700">
+                    หน้าที่ 1 / 3
+                </span>
+            </div>
+
+            <!-- เนื้อหาหน้าหนังสือ (Scrollable Area) -->
+            <div class="p-5 sm:p-7 overflow-y-auto flex-1 space-y-4 bg-gradient-to-b from-white to-pink-50/30">
+                <h4 id="reader-chapter-title" class="text-lg sm:text-xl font-bold text-pink-700 border-b border-pink-100 pb-2">
+                    ชื่อบท
+                </h4>
+                <div id="reader-chapter-content" class="text-sm sm:text-base text-purple-950 leading-relaxed space-y-3">
+                    <!-- เนื้อหาอ่านง่าย -->
+                </div>
+
+                <!-- กล่องแสดงผลลัพธ์เมื่อกดให้ AI สรุปหน้านี้ -->
+                <div id="reader-ai-summary-box" class="hidden mt-4 p-4 rounded-2xl bg-gradient-to-r from-amber-50 to-pink-50 border-2 border-amber-300">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-xs font-bold text-amber-900 flex items-center gap-1.5">
+                            <i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i>
+                            <span>สรุปใจความสำคัญหน้านี้โดย PeerSync AI</span>
+                        </span>
+                    </div>
+                    <p id="reader-ai-summary-text" class="text-xs sm:text-sm text-purple-950 leading-relaxed font-medium"></p>
+                </div>
+            </div>
+
+            <!-- แถบเครื่องมือด้านล่าง (AI สรุป + ส่งเข้าห้องติว + เปลี่ยนหน้า) -->
+            <div class="p-4 sm:px-6 bg-white border-t-2 border-pink-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                    <button onclick="summarizeCurrentBookPage()" class="flex-1 sm:flex-initial btn-royal-gold px-3.5 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>ให้ PeerSync AI สรุปหน้านี้</span>
+                    </button>
+                    <button onclick="sendBookNoteToSalon()" class="flex-1 sm:flex-initial btn-royal-pink px-3.5 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>ส่งเข้าสมุดโน้ตห้องติว</span>
+                    </button>
+                </div>
+
+                <!-- ปุ่มก่อนหน้า / หน้าถัดไป -->
+                <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+                    <button onclick="changeBookPage(-1)" id="btn-prev-page" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-purple-100 hover:bg-purple-200 text-purple-900 disabled:opacity-40 transition cursor-pointer">
+                        <i class="fa-solid fa-chevron-left mr-1"></i> หน้าก่อน
+                    </button>
+                    <button onclick="changeBookPage(1)" id="btn-next-page" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-purple-600 hover:bg-purple-700 text-white disabled:opacity-40 transition cursor-pointer">
+                        หน้าถัดไป <i class="fa-solid fa-chevron-right ml-1"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- กล่องแจ้งเตือนแบบเจ้าหญิง (Royal Toast Notification - แทน alert()) -->
+    <div id="royal-toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none max-w-sm">
+        <div class="bg-white border-2 border-amber-400 rounded-2xl shadow-2xl p-4 flex items-start gap-3">
+            <div class="w-9 h-9 rounded-full bg-gradient-to-br from-pink-500 to-amber-400 text-white flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-crown text-sm"></i>
+            </div>
+            <div>
+                <h4 id="toast-title" class="text-sm font-bold text-purple-950">ประกาศจากราชสำนัก</h4>
+                <p id="toast-message" class="text-xs text-purple-800 mt-0.5 leading-relaxed">ข้อความแจ้งเตือน</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic ทั้งหมดของแอปพลิเคชัน -->
+    <script>
+        // =========================================================================
+        // 1. สถานะของแอปพลิเคชัน (Application State)
+        // =========================================================================
+        const appState = {
+            isAuthenticated: false,
+            userName: 'เจ้าหญิงอัญญา (Princess Anya)',
+            userEmoji: '👸🏻',
+            userMajor: 'คณะวิศวกรรมศาสตร์ ปี 2 • สายวิชาการคำนวณและเวทมนตร์โค้ด',
+            currentTab: 'dashboard',
+            currentLessonKey: 'english',
+            englishPassed: false,
+            calculusPassed: true,
+            englishScore: 45,
+            calculusScore: 92,
+            codingScore: 78,
+            activePartner: 'เจ้าชายลีโอ (Prince Leo)',
+            activeTopic: 'ภาษาอังกฤษ ⇄ แคลคูลัส',
+            // Pomodoro State
+            pomoMode: 'focus', // 'focus' | 'break'
+            pomoSeconds: 25 * 60,
+            pomoInterval: null,
+            pomoRunning: false,
+            // Royal Library State
+            libraryCategory: 'all',
+            activeBookId: null,
+            activeBookPageIndex: 0
+        };
+
+        // คลังหนังสือในห้องสมุดหลวง (Royal Library Books Database)
+        const royalBooksDB = [
+            {
+                id: 'calc-1',
+                category: 'calculus',
+                subjectLabel: '📐 แคลคูลัส (Calculus)',
+                badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+                coverGradient: 'from-emerald-100 via-teal-50 to-amber-50',
+                icon: '👑',
+                title: 'คัมภีร์ลิมิตและอนุพันธ์ฉบับเจ้าหญิง',
+                difficulty: 'ระดับพื้นฐาน • อ่านง่าย',
+                readTime: '5 นาที',
+                description: 'เข้าใจที่มาของลิมิตและการดิฟแบบเห็นภาพ ไม่ต้องท่องจำสูตรยาวๆ ให้ปวดหัว',
+                pages: [
+                    {
+                        chapterTitle: 'บทที่ 1: ลิมิต (Limit) คือการเข้าใกล้แบบมีมารยาท',
+                        content: `
+                            <p>ลองนึกภาพเจ้าหญิงเดินเข้าใกล้ประตูวังหลวงเพคะ <b>"ลิมิต (Limit)"</b> ไม่ได้ถามว่าเจ้าหญิงยืนอยู่ตรงจุดไหนเป๊ะๆ แต่ถามว่า <b>"ยิ่งเดินเข้าใกล้ประตูมากขึ้นเรื่อยๆ ความสูงของบันไดจะเข้าใกล้ค่าไหน"</b></p>
+                            <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-200 text-sm">
+                                ✨ <b>หลักคิดง่ายๆ:</b> ถ้าแทนค่าตัวเลขลงไปแล้วไม่เกิดส่วนเป็นศูนย์ (0/0) ก็ตอบค่านั้นได้เลยทันทีเพคะ! เช่น lim (x → 2) ของ x + 3 ก็คือ 2 + 3 = <b>5</b>
+                            </div>
+                        `,
+                        aiTakeaway: 'ลิมิต (Limit) คือการดูแนวโน้มค่าเมื่อเข้าใกล้จุดใดจุดหนึ่ง หากแทนค่าแล้วส่วนไม่เป็นศูนย์ สามารถตอบค่านั้นได้ทันที'
+                    },
+                    {
+                        chapterTitle: 'บทที่ 2: อนุพันธ์ (Derivative) สูตรตบเลขชี้กำลัง',
+                        content: `
+                            <p>อนุพันธ์ หรือการ <b>"ดิฟ (Diff)"</b> คือการหาความชันหรืออัตราการเปลี่ยนแปลง ณ ขณะนั้น สูตรที่เจ้าหญิงใช้บ่อยที่สุดคือ <b>Power Rule</b> เพคะ</p>
+                            <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200 text-sm">
+                                👑 <b>คาถาจำแม่น:</b> "ตบเลขชี้กำลังลงมาคูณด้านหน้า แล้วลดเลขชี้กำลังลงไป 1"<br>
+                                • ดิฟ <b>x⁵</b> → ตบ 5 ลงมา เหลือกำลัง 4 ได้ <b>5x⁴</b><br>
+                                • ดิฟตัวเลขเดี่ยวๆ เช่น <b>7</b> → ได้ <b>0</b> เสมอเพราะตัวเลขไม่เปลี่ยนแปลงค่า
+                            </div>
+                        `,
+                        aiTakeaway: 'สูตรอนุพันธ์พื้นฐาน (Power Rule): ดึงเลขชี้กำลังมาคูณด้านหน้าแล้วลดกำลังลง 1 ส่วนอนุพันธ์ของค่าคงที่ได้ 0 เสมอ'
+                    }
+                ]
+            },
+            {
+                id: 'calc-2',
+                category: 'calculus',
+                subjectLabel: '📐 แคลคูลัส (Calculus)',
+                badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+                coverGradient: 'from-teal-100 via-emerald-50 to-pink-50',
+                icon: '🪄',
+                title: 'สูตรอินทิเกรตพกพา (Anti-Derivative)',
+                difficulty: 'ระดับกลาง • สรุปสูตรลัด',
+                readTime: '4 นาที',
+                description: 'ย้อนเวลาเวทมนตร์จากอนุพันธ์กลับสู่ฟังก์ชันตั้งต้น พร้อมเทคนิคบวก +C ไม่ให้โดนหักคะแนน',
+                pages: [
+                    {
+                        chapterTitle: 'บทที่ 1: อินทิเกรตคือการย้อนกลับของการดิฟ',
+                        content: `
+                            <p>ถ้าการดิฟคือการลดเลขชี้กำลัง <b>การอินทิเกรต (Integrate)</b> ก็คือการย้อนกลับเพคะ! โดยให้ <b>"บวกเลขชี้กำลังเพิ่มอีก 1 แล้วนำเลขชี้กำลังใหม่ไปหาร"</b></p>
+                            <div class="bg-purple-50 p-4 rounded-2xl border border-purple-200 text-sm">
+                                🪄 <b>ตัวอย่างเวทมนตร์:</b> ∫ x² dx = (x²⁺¹ / 3) + C = <b>(x³ / 3) + C</b><br>
+                                ⚠️ <b>ห้ามลืมเด็ดขาด:</b> อินทิเกรตแบบไม่จำกัดเขต ต้องเติม <b>+ C</b> (ค่าคงที่) ต่อท้ายเสมอเหมือนสวมมงกุฎปิดท้ายเพคะ!
+                            </div>
+                        `,
+                        aiTakeaway: 'การอินทิเกรตคือการย้อนกลับของอนุพันธ์: เพิ่มเลขชี้กำลังขึ้น 1 แล้วหารด้วยกำลังใหม่ และต้องเติม + C เสมอ'
+                    }
+                ]
+            },
+            {
+                id: 'eng-1',
+                category: 'english',
+                subjectLabel: '🌸 ภาษาอังกฤษ (English)',
+                badgeColor: 'bg-pink-100 text-pink-800 border-pink-200',
+                coverGradient: 'from-pink-100 via-rose-50 to-amber-50',
+                icon: '🏰',
+                title: 'สรุป 12 Tenses ฉบับการ์ตูนเจ้าหญิง',
+                difficulty: 'ระดับพื้นฐาน • อ่านสนุกมาก',
+                readTime: '6 นาที',
+                description: 'แยกเวลา อดีต-ปัจจุบัน-อนาคต ด้วยเรื่องราวชีวิตประจำวันในพระราชวัง เข้าใจทะลุปรุโปร่ง',
+                pages: [
+                    {
+                        chapterTitle: 'หน้า 1: กลุ่มปัจจุบัน (Present) — ชีวิตประจำวันในวัง',
+                        content: `
+                            <p>จำง่ายๆ ว่า <b>Present</b> แบ่งเป็น 3 อารมณ์หลักที่ใช้บ่อยที่สุดในชีวิตประจำวันเพคะ:</p>
+                            <ul class="space-y-2 text-sm bg-pink-50/80 p-4 rounded-2xl border border-pink-200">
+                                <li>🌷 <b>Present Simple (V.1 เติม s/es):</b> ทำเป็นกิจวัตร เช่น <i>The queen drinks tea every morning.</i></li>
+                                <li>🎀 <b>Present Continuous (is/am/are + V.ing):</b> กำลังทำอยู่เดี๋ยวนี้ เช่น <i>She is reading a royal book now.</i></li>
+                                <li>✨ <b>Present Perfect (has/have + V.3):</b> ทำตั้งแต่อดีตจนถึงตอนนี้ เช่น <i>We have lived in this castle since 2020.</i></li>
+                            </ul>
+                        `,
+                        aiTakeaway: 'Present Simple ใช้กับกิจวัตร (ประธานเอกพจน์เติม s), Present Continuous กำลังทำตอนนี้, และ Present Perfect ทำต่อเนื่องจากอดีตถึงปัจจุบัน'
+                    },
+                    {
+                        chapterTitle: 'หน้า 2: กลุ่มอดีตและอนาคต (Past & Future)',
+                        content: `
+                            <p>หากเล่าเรื่องที่จบไปแล้วในงานเลี้ยงเมื่อคืน ให้ใช้ <b>Past Simple (V.2)</b> แต่ถ้าวางแผนสิ่งที่จะทำในวันพรุ่งนี้ ให้ใช้ <b>Future Simple (will + V.1)</b> เพคะ</p>
+                            <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200 text-sm">
+                                💡 <b>คำบอกเวลาคู่บุญ:</b><br>
+                                • อดีต (V.2): <i>yesterday, last night, ago</i><br>
+                                • อนาคต (will + V.1): <i>tomorrow, next week, soon</i>
+                            </div>
+                        `,
+                        aiTakeaway: 'เล่าเหตุการณ์อดีตที่จบแล้วใช้ Past Simple (V.2) คู่กับคำว่า yesterday/last และแผนในอนาคตใช้ will + V.1'
+                    }
+                ]
+            },
+            {
+                id: 'eng-2',
+                category: 'english',
+                subjectLabel: '🌸 ภาษาอังกฤษ (English)',
+                badgeColor: 'bg-pink-100 text-pink-800 border-pink-200',
+                coverGradient: 'from-rose-100 via-purple-50 to-pink-50',
+                icon: '🪶',
+                title: 'คลังศัพท์หรูหราสำหรับงานเขียนวิชาการ',
+                difficulty: 'ระดับกลาง • อัปเกรด Essay',
+                readTime: '4 นาที',
+                description: 'เปลี่ยนคำศัพท์ธรรมดาให้ดูสง่างามและเป็นทางการระดับราชสำนัก ช่วยเพิ่มคะแนนงานเขียน',
+                pages: [
+                    {
+                        chapterTitle: 'บทที่ 1: เปลี่ยนคำเชื่อมธรรมดาให้ดูแพงและสละสลวย',
+                        content: `
+                            <p>ในการเขียนรายงานหรือ Essay ระดับมหาวิทยาลัย การเลือกใช้คำเชื่อมที่สละสลวยจะทำให้งานเขียนของเจ้าหญิงโดดเด่นมากเพคะ:</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                                <div class="bg-white p-3.5 rounded-xl border border-pink-200">
+                                    <div class="text-xs text-rose-500 font-bold">แทนคำว่า "But" (แต่)</div>
+                                    <div class="font-bold text-purple-950 mt-0.5">→ However / Nevertheless</div>
+                                </div>
+                                <div class="bg-white p-3.5 rounded-xl border border-pink-200">
+                                    <div class="text-xs text-rose-500 font-bold">แทนคำว่า "So" (ดังนั้น)</div>
+                                    <div class="font-bold text-purple-950 mt-0.5">→ Therefore / Consequently</div>
+                                </div>
+                                <div class="bg-white p-3.5 rounded-xl border border-pink-200">
+                                    <div class="text-xs text-rose-500 font-bold">แทนคำว่า "Also / And" (นอกจากนี้)</div>
+                                    <div class="font-bold text-purple-950 mt-0.5">→ Furthermore / Moreover</div>
+                                </div>
+                                <div class="bg-white p-3.5 rounded-xl border border-pink-200">
+                                    <div class="text-xs text-rose-500 font-bold">แทนคำว่า "Important" (สำคัญ)</div>
+                                    <div class="font-bold text-purple-950 mt-0.5">→ Crucial / Significant</div>
+                                </div>
+                            </div>
+                        `,
+                        aiTakeaway: 'อัปเกรดงานเขียนวิชาการด้วยคำเชื่อมทางการ: ใช้ However แทน But, Therefore แทน So, Furthermore แทน And และ Crucial แทน Important'
+                    }
+                ]
+            },
+            {
+                id: 'coding-1',
+                category: 'coding',
+                subjectLabel: '💻 การเขียนโปรแกรม (Coding)',
+                badgeColor: 'bg-purple-100 text-purple-800 border-purple-200',
+                coverGradient: 'from-purple-100 via-indigo-50 to-pink-50',
+                icon: '🔮',
+                title: 'เวทมนตร์ Python เบื้องต้นสำหรับเจ้าหญิง',
+                difficulty: 'ระดับเริ่มต้น • มือใหม่เขียนได้',
+                readTime: '5 นาที',
+                description: 'ปูพื้นฐานตัวแปร เงื่อนไข if-else และลูปการทำงาน ด้วยภาษาที่อ่านง่ายเหมือนภาษาอังกฤษ',
+                pages: [
+                    {
+                        chapterTitle: 'บทที่ 1: ตัวแปร (Variables) และเงื่อนไขตัดสินใจ (If-Else)',
+                        content: `
+                            <p>ในภาษา Python <b>ตัวแปร (Variable)</b> เปรียบเสมือนกล่องอัญมณีที่เอาไว้เก็บข้อมูล ส่วนคำสั่ง <b>if-else</b> คือเวทมนตร์ที่ใช้ตัดสินใจตามเงื่อนไขเพคะ</p>
+                            <pre class="bg-purple-950 text-pink-200 p-4 rounded-2xl text-xs sm:text-sm overflow-x-auto font-mono">score = 85
+if score >= 80:
+    print("ยินดีด้วยเพคะ เจ้าหญิงสอบผ่าน!")
+else:
+    print("กลับไปทบทวนตำราก่อนนะเพคะ")</pre>
+                        `,
+                        aiTakeaway: 'Python ใช้ตัวแปรเก็บค่าข้อมูลโดยไม่ต้องประกาศชนิดตัวแปร และใช้ if-else ตรวจสอบเงื่อนไขในการตัดสินใจทำงาน'
+                    },
+                    {
+                        chapterTitle: 'บทที่ 2: ลูป (For Loop) สั่งงานซ้ำอัตโนมัติ',
+                        content: `
+                            <p>หากเจ้าหญิงต้องการเสกดอกกุหลาบ 5 ดอก ไม่จำเป็นต้องพิมพ์คำสั่งซ้ำ 5 บรรทัด แต่ใช้ <b>for loop</b> ช่วยทุ่นแรงได้เพคะ</p>
+                            <pre class="bg-purple-950 text-amber-200 p-4 rounded-2xl text-xs sm:text-sm overflow-x-auto font-mono">for i in range(1, 6):
+    print(f"เสกดอกกุหลาบวิเศษดอกที่ {i}")</pre>
+                        `,
+                        aiTakeaway: 'คำสั่ง for loop และ range() ช่วยให้โปรแกรมทำงานซ้ำตามจำนวนรอบที่กำหนดได้อย่างรวดเร็วและลดการเขียนโค้ดซ้ำซ้อน'
+                    }
+                ]
+            },
+            {
+                id: 'coding-2',
+                category: 'coding',
+                subjectLabel: '💻 การเขียนโปรแกรม (Coding)',
+                badgeColor: 'bg-purple-100 text-purple-800 border-purple-200',
+                coverGradient: 'from-indigo-100 via-purple-50 to-amber-50',
+                icon: '🧩',
+                title: 'อัลกอริทึมและโครงสร้างข้อมูลในวังหลวง',
+                difficulty: 'ระดับกลาง • คิดอย่างเป็นระบบ',
+                readTime: '6 นาที',
+                description: 'รู้จัก Array, Stack, Queue และ Big-O ผ่านการจัดระเบียบขบวนเสด็จและห้องเก็บสมบัติ',
+                pages: [
+                    {
+                        chapterTitle: 'บทที่ 1: Stack (เข้าทีหลังออกก่อน) vs Queue (มาก่อนได้ก่อน)',
+                        content: `
+                            <p>โครงสร้างข้อมูลช่วยให้เราจัดเก็บและหยิบใช้ข้อมูลได้เร็วขึ้น เปรียบเทียบง่ายๆ ดังนี้เพคะ:</p>
+                            <div class="space-y-2.5 text-sm">
+                                <div class="bg-purple-50 p-3.5 rounded-xl border border-purple-200">
+                                    📚 <b>Stack (LIFO - Last In, First Out):</b> เหมือนกองจานขนมหวาน ใบที่วางซ้อนบนสุด (มาทีหลัง) จะถูกหยิบไปใช้ก่อนเสมอ
+                                </div>
+                                <div class="bg-pink-50 p-3.5 rounded-xl border border-pink-200">
+                                    👑 <b>Queue (FIFO - First In, First Out):</b> เหมือนแถวเข้าเฝ้าในท้องพระโรง ผู้ที่มาถึงก่อนจะได้รับอนุญาตให้เข้าพบก่อนเสมอ
+                                </div>
+                            </div>
+                        `,
+                        aiTakeaway: 'Stack ทำงานแบบ LIFO (เข้าทีหลังออกก่อน) ส่วน Queue ทำงานแบบ FIFO (มาก่อนออกก่อน) เลือกใช้ให้เหมาะกับลำดับงาน'
+                    }
+                ]
+            },
+            {
+                id: 'science-1',
+                category: 'science',
+                subjectLabel: '🔭 วิทยาศาสตร์ & ตรรกศาสตร์',
+                badgeColor: 'bg-amber-100 text-amber-900 border-amber-300',
+                coverGradient: 'from-amber-100 via-purple-50 to-indigo-50',
+                icon: '✨',
+                title: 'ฟิสิกส์ดาราศาสตร์บนหอคอยดูดาว',
+                difficulty: 'ระดับพื้นฐาน • เปิดโลกจักรวาล',
+                readTime: '5 นาที',
+                description: 'เรียนรู้แรงโน้มถ่วง การโคจรของดวงดาว และความเร็วแสง จากหอดูดาวประจำราชสำนัก',
+                pages: [
+                    {
+                        chapterTitle: 'บทที่ 1: แรงโน้มถ่วงและกฎการโคจรของดวงดาว',
+                        content: `
+                            <p>ทำไมดวงจันทร์จึงโคจรรอบโลกโดยไม่ตกลงมา? คำตอบคือสมดุลระหว่าง <b>แรงดึงดูดโน้มถ่วง (Gravity)</b> และ <b>ความเร็วในแนวเส้นสัมผัส (Orbital Velocity)</b> เพคะ</p>
+                            <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200 text-sm">
+                                🌟 <b>เกร็ดความรู้หอดูดาว:</b> แสงเดินทางด้วยความเร็วประมาณ <b>300,000 กิโลเมตรต่อวินาที</b> แสงจากดวงอาทิตย์จึงใช้เวลาเดินทางมาถึงโลกประมาณ <b>8 นาที 20 วินาที</b> เพคะ!
+                            </div>
+                        `,
+                        aiTakeaway: 'ดาวเคราะห์โคจรรอบดาวฤกษ์ได้เพราะสมดุลของแรงโน้มถ่วงและความเร็ววงโคจร โดยแสงเดินทางด้วยความเร็ว 300,000 กม./วินาที'
+                    }
+                ]
+            }
+        ];
+
+        // คลังข้อมูลบทเรียนและข้อสอบ (Lesson & Quiz Database)
+        const lessonsDB = {
+            english: {
+                title: 'บทที่ 1: สรุป English Tenses ฉบับเจ้าหญิง (จำง่ายใน 3 กฎทอง)',
+                category: 'วิชาแนะนำเร่งด่วน • อ่านง่าย จบไว ไม่ปวดหัว',
+                isStrength: false,
+                contentHTML: `
+                    <!-- กล่องสรุปสั้น 10 วินาที (Cheat Sheet) -->
+                    <div class="bg-gradient-to-r from-amber-100 via-pink-100 to-purple-100 p-5 rounded-2xl border-2 border-amber-300 shadow-sm mb-5">
+                        <div class="flex items-center gap-2 text-amber-900 font-bold text-base sm:text-lg mb-2">
+                            <span class="text-xl">⚡</span>
+                            <span>สรุปสั้น 10 วินาที (Royal Cheat Sheet) — จำแค่ 3 สูตรนี้สอบผ่านชัวร์!</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+                            <div class="bg-white/90 p-3 rounded-xl border border-pink-200">
+                                <div class="font-bold text-pink-700">1. กิจวัตร / จริงเสมอ</div>
+                                <div class="text-purple-950 mt-0.5">คนเดียวเติม <b>s / es</b> (เช่น <i>studies</i>)</div>
+                            </div>
+                            <div class="bg-white/90 p-3 rounded-xl border border-purple-200">
+                                <div class="font-bold text-purple-700">2. ทำตั้งแต่อดีต → ปัจจุบัน</div>
+                                <div class="text-purple-950 mt-0.5">เห็น <i>since / for</i> ใช้ <b>has/have + V.3</b></div>
+                            </div>
+                            <div class="bg-white/90 p-3 rounded-xl border border-amber-200">
+                                <div class="font-bold text-amber-800">3. สมมติเรื่องไม่จริง</div>
+                                <div class="text-purple-950 mt-0.5"><b>If + V.2 (were)</b>, คู่กับ <b>would + V.1</b></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- การ์ดกฎข้อที่ 1 -->
+                    <div class="bg-pink-50/90 p-5 rounded-2xl border border-pink-200">
+                        <h4 class="font-bold text-pink-800 text-base flex items-center gap-2 mb-2">
+                            <span>🌸</span> กฎทองข้อที่ 1: Present Simple (เรื่องที่ทำเป็นประจำ)
+                        </h4>
+                        <p class="text-purple-950">จำง่ายๆ: ถ้าประธานมี <b>"คนเดียว / สิ่งเดียว"</b> (เช่น <i>Princess Anya, He, She</i>) คำกริยาต้องเติม <b>s หรือ es</b> เสมอเพคะ</p>
+                        <div class="mt-2.5 bg-white p-3 rounded-xl border border-pink-100 text-xs sm:text-sm">
+                            ✨ <b>ตัวอย่าง:</b> "Princess Anya <b class="text-pink-600 underline">practices</b> English every afternoon."<br>
+                            <span class="text-purple-700">(เจ้าหญิงอัญญาฝึกภาษาอังกฤษทุกบ่าย — Anya มีคนเดียว เลยเติม s ที่ practice)</span>
+                        </div>
+                    </div>
+
+                    <!-- การ์ดกฎข้อที่ 2 -->
+                    <div class="bg-purple-50/90 p-5 rounded-2xl border border-purple-200">
+                        <h4 class="font-bold text-purple-800 text-base flex items-center gap-2 mb-2">
+                            <span>🔮</span> กฎทองข้อที่ 2: Present Perfect (ทำต่อเนื่องมาจนถึงตอนนี้)
+                        </h4>
+                        <p class="text-purple-950">สูตรเวทมนตร์: <b class="text-purple-700">has / have + กริยาช่อง 3 (V.3)</b> มักเจอคำบอกใบ้คือคำว่า <b>since</b> (ตั้งแต่) หรือ <b>for</b> (เป็นเวลา...)</p>
+                        <div class="mt-2.5 bg-white p-3 rounded-xl border border-purple-100 text-xs sm:text-sm">
+                            ✨ <b>ตัวอย่าง:</b> "They <b class="text-purple-600 underline">have studied</b> in this academy <b>for</b> three years."<br>
+                            <span class="text-purple-700">(พวกเขาเรียนที่สถาบันนี้มาเป็นเวลา 3 ปีแล้ว — They หลายคน ใช้ have + studied)</span>
+                        </div>
+                    </div>
+
+                    <!-- การ์ดกฎข้อที่ 3 -->
+                    <div class="bg-amber-50/90 p-5 rounded-2xl border border-amber-300">
+                        <h4 class="font-bold text-amber-900 text-base flex items-center gap-2 mb-2">
+                            <span>👑</span> กฎทองข้อที่ 3: If-Clause แบบที่ 2 (สมมติเรื่องที่เป็นไปไม่ได้)
+                        </h4>
+                        <p class="text-purple-950">สูตรเวทมนตร์: <b class="text-amber-800">If + ประธาน + V.2 (ใช้ were เสมอ), ประธาน + would + V.1</b></p>
+                        <div class="mt-2.5 bg-white p-3 rounded-xl border border-amber-200 text-xs sm:text-sm">
+                            ✨ <b>ตัวอย่าง:</b> "If I <b class="text-amber-700 underline">were</b> you, I <b class="text-amber-700 underline">would review</b> the lesson."<br>
+                            <span class="text-purple-700">(ถ้าฉันเป็นเธอ ฉันจะทบทวนบทเรียน — จุดสังเกต: ใช้ <b>were</b> คู่กับ <b>would</b> เสมอเพคะ!)</span>
+                        </div>
+                    </div>
+                `,
+                questions: [
+                    {
+                        q: '1. เติมคำกริยาให้ถูกต้อง: "Princess Anya _____ English with Prince Leo every afternoon." (เจ้าหญิงอัญญาฝึกภาษาอังกฤษทุกบ่าย)',
+                        options: ['practice', 'practices', 'practicing', 'practiced'],
+                        answer: 1,
+                        hint: '💡 กฎข้อที่ 1: ประธานคือ "Princess Anya" (มีคนเดียว) และทำเป็นประจำทุกบ่าย คำกริยาต้องเติม s ด้านหลังเพคะ!'
+                    },
+                    {
+                        q: '2. โครงสร้างเวทมนตร์ของ Present Perfect Tense คือข้อใดเพคะ?',
+                        options: ['Subject + V.2', 'Subject + is/am/are + V.ing', 'Subject + has/have + V.3', 'Subject + will + V.1'],
+                        answer: 2,
+                        hint: '💡 กฎข้อที่ 2: เหตุการณ์ที่ทำตั้งแต่อดีตจนถึงปัจจุบัน ต้องใช้ has หรือ have ตามด้วยกริยาช่อง 3 (V.3) เพคะ'
+                    },
+                    {
+                        q: '3. เติมคำในช่องว่างให้สมบูรณ์: "They _____ in this academy for three years." (พวกเขาเรียนที่นี่มา 3 ปีแล้ว)',
+                        options: ['has studied', 'have studied', 'studies', 'studying'],
+                        answer: 1,
+                        hint: '💡 มีคำว่า "for three years" (เป็นเวลา 3 ปี) และประธานคือ "They" (หลายคน) จึงต้องใช้ have + V.3 เพคะ'
+                    },
+                    {
+                        q: '4. ประโยคสมมติแบบที่ 2 (If-Clause Type 2) ข้อใดถูกต้องที่สุด?',
+                        options: ['If I was a bird, I will fly.', 'If I were you, I would review the lesson.', 'If I am you, I would go.', 'If I were you, I will study.'],
+                        answer: 1,
+                        hint: '💡 กฎข้อที่ 3: ประโยคสมมติแบบสุภาพ ให้มองหาคู่แท้ "If I were..." คู่กับ "...would + กริยาช่อง 1" เพคะ!'
+                    }
+                ]
+            },
+            calculus: {
+                title: 'บทที่ 2: ศาสตร์แห่งอนุพันธ์เบื้องต้น (Calculus ฉบับย่อยง่าย)',
+                category: 'วิชาจุดแข็งของเจ้าหญิง • คณะวิศวกรรมศาสตร์',
+                isStrength: true,
+                contentHTML: `
+                    <div class="bg-gradient-to-r from-emerald-50 to-teal-50 p-4 rounded-2xl border-2 border-emerald-300 mb-4">
+                        <div class="font-bold text-emerald-900 flex items-center gap-2">
+                            <span>⚡</span> <span>สรุปสั้น 10 วินาที: สูตรลัดหาอนุพันธ์ (Diff)</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-emerald-800 mt-1">
+                            1) <b>ตบเลขชี้กำลังลงมาคูณด้านหน้า แล้วลดเลขชี้กำลังลง 1</b> &nbsp;|&nbsp; 2) <b>ดิฟค่าคงที่ (ตัวเลขเดี่ยวๆ) ได้ 0 เสมอ</b>
+                        </p>
+                    </div>
+                    <div class="bg-emerald-50/80 p-5 rounded-2xl border border-emerald-200">
+                        <h4 class="font-bold text-emerald-800 flex items-center gap-2 mb-2">
+                            <i class="fa-solid fa-square-root-variable text-emerald-600"></i> 1. กฎยกกำลัง (Power Rule)
+                        </h4>
+                        <p>หาก <b>f(x) = xⁿ</b> แล้วอนุพันธ์ <b>f'(x) = n · xⁿ⁻¹</b></p>
+                        <p class="text-xs sm:text-sm text-emerald-800 mt-1.5 bg-white p-2.5 rounded-xl">✨ <b>ตัวอย่าง:</b> ดิฟของ <b>x⁴</b> → ตบ 4 ลงมาด้านหน้า เหลือกำลัง 3 จะได้ <b>4x³</b></p>
+                    </div>
+                    <div class="bg-purple-50/80 p-5 rounded-2xl border border-purple-200">
+                        <h4 class="font-bold text-purple-800 flex items-center gap-2 mb-2">
+                            <i class="fa-solid fa-infinity text-purple-600"></i> 2. อนุพันธ์ตรีโกณมิติพื้นฐาน
+                        </h4>
+                        <p><b>d/dx (sin x) = cos x</b> และ <b>d/dx (cos x) = -sin x</b></p>
+                    </div>
+                `,
+                questions: [
+                    {
+                        q: '1. อนุพันธ์ของ f(x) = x⁴ เท่ากับข้อใด?',
+                        options: ['4x³', 'x³', '4x⁴', '3x⁴'],
+                        answer: 0,
+                        hint: '💡 ตบเลขชี้กำลัง 4 ลงมาคูณด้านหน้า แล้วลดเลขชี้กำลังจาก 4 เหลือ 3 เพคะ'
+                    },
+                    {
+                        q: '2. อนุพันธ์ของค่าคงที่ f(x) = 99 มีค่าเท่าใด?',
+                        options: ['99', '1', '0', '99x'],
+                        answer: 2,
+                        hint: '💡 ตัวเลขเดี่ยวๆ ที่ไม่มีตัวแปร x เมื่อหาอนุพันธ์จะได้ 0 เสมอเพคะ'
+                    },
+                    {
+                        q: '3. d/dx (sin x) มีค่าตรงกับข้อใด?',
+                        options: ['-sin x', 'cos x', '-cos x', 'tan x'],
+                        answer: 1,
+                        hint: '💡 ดิฟ sin ได้ cos (เครื่องหมายเป็นบวก) เพคะ'
+                    },
+                    {
+                        q: '4. ถ้า f(x) = 3x² + 5x จงหาค่า f\'(x)',
+                        options: ['6x + 5', '3x + 5', '6x² + 5', '6x'],
+                        answer: 0,
+                        hint: '💡 พจน์แรก 3x² ตบ 2 ลงมาคูณ 3 ได้ 6x ส่วนพจน์ 5x ดิฟแล้วเหลือ 5 เพคะ'
+                    }
+                ]
+            }
+        };
+
+        // =========================================================================
+        // 2. เสียงกระดิ่งเวทมนตร์ (Tone.js Sound Effects - No External URLs)
+        // =========================================================================
+        function playRoyalChime(type = 'success') {
+            try {
+                if (typeof Tone !== 'undefined') {
+                    Tone.start();
+                    const synth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: "sine" },
+                        envelope: { attack: 0.02, decay: 0.3, sustain: 0.1, release: 1 }
+                    }).toDestination();
+
+                    if (type === 'success') {
+                        synth.triggerAttackRelease(["C5", "E5", "G5", "C6"], "8n");
+                    } else if (type === 'gentle-fail') {
+                        synth.triggerAttackRelease(["E4", "C4"], "4n");
+                    } else {
+                        synth.triggerAttackRelease(["A5", "E6"], "16n");
+                    }
+                }
+            } catch (e) {
+                // ข้ามหากเบราว์เซอร์บล็อกเสียงอัตโนมัติ
+            }
+        }
+
+        // =========================================================================
+        // 3. การสลับแท็บและการแจ้งเตือน (Navigation & Toast)
+        // =========================================================================
+        function switchTab(tabName) {
+            appState.currentTab = tabName;
+            // ซ่อนทุกแท็บ
+            document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+            // แสดงแท็บที่เลือก
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+            // อัปเดตสไตล์ปุ่มเมนู
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-gradient-to-r', 'from-pink-500', 'to-purple-600', 'text-white', 'shadow');
+                btn.classList.add('text-purple-800', 'hover:bg-pink-100');
+            });
+            const activeBtn = document.getElementById(`nav-${tabName}`);
+            activeBtn.classList.add('bg-gradient-to-r', 'from-pink-500', 'to-purple-600', 'text-white', 'shadow');
+            activeBtn.classList.remove('text-purple-800', 'hover:bg-pink-100');
+
+            if (tabName === 'lessons') {
+                renderLessonStudyView();
+            } else if (tabName === 'library') {
+                renderRoyalLibrary();
+            }
+        }
+
+        function showRoyalToast(title, message) {
+            const toast = document.getElementById('royal-toast');
+            document.getElementById('toast-title').innerText = title;
+            document.getElementById('toast-message').innerText = message;
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 4200);
+        }
+
+        // =========================================================================
+        // 4. ระบบ AI วิเคราะห์จุดอ่อนในแดชบอร์ด
+        // =========================================================================
+        function runRoyalAIAnalysis() {
+            playRoyalChime('sparkle');
+            const box = document.getElementById('ai-analysis-box');
+            const text = document.getElementById('ai-insight-text');
+
+            box.classList.add('scale-[1.01]');
+            setTimeout(() => box.classList.remove('scale-[1.01]'), 300);
+
+            if (!appState.englishPassed) {
+                text.innerHTML = `
+                    ✨ <b>ผลการสแกนคลื่นปัญญาเสร็จสมบูรณ์เพคะ!</b> เจ้าหญิงอัญญามีความโดดเด่นด้าน <b>แคลคูลัส (${appState.calculusScore}%)</b> อยู่ในระดับยอดเยี่ยม 
+                    แต่จุดที่ควรเร่งเสริมสร้างคือ <b>ภาษาอังกฤษเพื่อการสื่อสาร (${appState.englishScore}%)</b> 
+                    แนะนำให้ทรงเข้าศึกษา <b>บทที่ 1: English Grammar</b> และสอบให้ผ่านเกณฑ์ 80% หรือจับคู่ติวกับ <b>เจ้าชายลีโอ (English 95%)</b> เพื่อแลกเปลี่ยนความรู้กันเพคะ!
+                `;
+                showRoyalToast('วิเคราะห์จุดอ่อนสำเร็จ', 'PeerSync AI พบวิชาที่ควรพัฒนาและคู่ติวที่เหมาะสมแล้วเพคะ');
+            } else {
+                text.innerHTML = `
+                    👑 <b>ทรงพระปรีชาสามารถยิ่งนักเพคะ!</b> เจ้าหญิงอัญญาได้อัปเกรดพลังด้าน <b>ภาษาอังกฤษขึ้นมาเป็น ${appState.englishScore}%</b> เรียบร้อยแล้ว! 
+                    ตอนนี้สมดุลพลังความรู้ของพระองค์ยอดเยี่ยมทุกวิชา สามารถเข้าสู่ <b>ห้องติว Royal Salon</b> เพื่อแบ่งปันความรู้และติวร่วมกับสหายได้เลยเพคะ!
+                `;
+                showRoyalToast('พลังความรู้สมดุลแล้ว!', 'เจ้าหญิงทรงผ่านเกณฑ์มาตรฐานทุกวิชาแล้วเพคะ');
+            }
+        }
+
+        // =========================================================================
+        // 5. ระบบบทเรียน & แบบทดสอบหลังเรียน (Gatekeeper Logic >= 80%)
+        // =========================================================================
+        function openLessonDirectly(lessonKey) {
+            appState.currentLessonKey = lessonKey;
+            switchTab('lessons');
+        }
+
+        function selectLesson(lessonKey) {
+            appState.currentLessonKey = lessonKey;
+
+            // สลับสีปุ่มเลือกบทเรียน
+            const btnEng = document.getElementById('btn-select-english');
+            const btnCalc = document.getElementById('btn-select-calculus');
+
+            if (lessonKey === 'english') {
+                btnEng.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold bg-pink-600 text-white shadow transition';
+                btnCalc.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-purple-800 border border-purple-200 hover:bg-purple-50 transition';
+            } else {
+                btnCalc.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold bg-purple-600 text-white shadow transition';
+                btnEng.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-purple-800 border border-purple-200 hover:bg-purple-50 transition';
+            }
+
+            renderLessonStudyView();
+        }
+
+        function renderLessonStudyView() {
+            const lesson = lessonsDB[appState.currentLessonKey];
+            const isPassed = appState.currentLessonKey === 'english' ? appState.englishPassed : appState.calculusPassed;
+
+            // แสดงโหมดอ่านเนื้อหา และซ่อนโหมดสอบ/ผลสอบ
+            document.getElementById('lesson-study-view').classList.remove('hidden');
+            document.getElementById('lesson-quiz-view').classList.add('hidden');
+            document.getElementById('lesson-result-view').classList.add('hidden');
+
+            document.getElementById('study-category-badge').innerText = lesson.category;
+            document.getElementById('study-title').innerText = lesson.title;
+            document.getElementById('study-content-body').innerHTML = lesson.contentHTML;
+
+            const statusPill = document.getElementById('study-status-pill');
+            if (isPassed) {
+                statusPill.className = 'px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-300 flex items-center gap-1.5';
+                statusPill.innerHTML = '<i class="fa-solid fa-crown text-amber-500"></i> <span>สถานะ: ผ่านเกณฑ์แล้ว (ปลดล็อกมงกุฎสำเร็จ)</span>';
+            } else {
+                statusPill.className = 'px-4 py-1.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold border border-amber-300 flex items-center gap-1.5';
+                statusPill.innerHTML = '<i class="fa-solid fa-lock"></i> <span>สถานะ: ยังไม่ผ่านการทดสอบ (ต้องได้ ≥ 80%)</span>';
+            }
+        }
+
+        function startPostTest() {
+            const lesson = lessonsDB[appState.currentLessonKey];
+            document.getElementById('lesson-study-view').classList.add('hidden');
+            document.getElementById('lesson-result-view').classList.add('hidden');
+            document.getElementById('lesson-quiz-view').classList.remove('hidden');
+
+            document.getElementById('quiz-title').innerText = `แบบทดสอบหลังเรียน: ${lesson.title}`;
+
+            const container = document.getElementById('quiz-questions-container');
+            container.innerHTML = '';
+
+            lesson.questions.forEach((item, qIndex) => {
+                const qCard = document.createElement('div');
+                qCard.className = 'p-5 rounded-2xl bg-pink-50/60 border border-pink-200 space-y-3';
+                
+                let optionsHTML = '';
+                item.options.forEach((opt, optIndex) => {
+                    optionsHTML += `
+                        <label class="flex items-center gap-3 p-3 rounded-xl bg-white hover:bg-purple-50 border border-pink-100 cursor-pointer transition">
+                            <input type="radio" name="q_${qIndex}" value="${optIndex}" class="w-4 h-4 text-pink-600 focus:ring-pink-500">
+                            <span class="text-sm text-purple-950">${opt}</span>
+                        </label>
+                    `;
+                });
+
+                qCard.innerHTML = `
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                        <p class="font-bold text-purple-950 text-sm sm:text-base">${item.q}</p>
+                        <button type="button" onclick="toggleQuestionHint(${qIndex})" class="self-start shrink-0 px-3 py-1 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold border border-amber-300 flex items-center gap-1 transition cursor-pointer">
+                            <i class="fa-solid fa-lightbulb text-amber-500"></i>
+                            <span>ดูคำใบ้ (Hint)</span>
+                        </button>
+                    </div>
+                    <div id="hint-box-${qIndex}" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-300 text-xs sm:text-sm text-amber-950">
+                        ${item.hint}
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                        ${optionsHTML}
+                    </div>
+                `;
+                container.appendChild(qCard);
+            });
+        }
+
+        function toggleQuestionHint(qIndex) {
+            const hintBox = document.getElementById(`hint-box-${qIndex}`);
+            hintBox.classList.toggle('hidden');
+            playRoyalChime('sparkle');
+        }
+
+        function backToStudyScroll() {
+            renderLessonStudyView();
+            showRoyalToast('เปิดตำราทบทวน', 'ตั้งใจอ่านจุดไฮไลต์สีชมพูและสีทองนะเพคะ เจ้าหญิงทำได้แน่นอน!');
+        }
+
+        function submitPostTest() {
+            const lesson = lessonsDB[appState.currentLessonKey];
+            let correctCount = 0;
+            let answeredCount = 0;
+
+            lesson.questions.forEach((item, qIndex) => {
+                const selected = document.querySelector(`input[name="q_${qIndex}"]:checked`);
+                if (selected) {
+                    answeredCount++;
+                    if (parseInt(selected.value) === item.answer) {
+                        correctCount++;
+                    }
+                }
+            });
+
+            if (answeredCount < lesson.questions.length) {
+                showRoyalToast('ยังตอบคำถามไม่ครบเพคะ', 'กรุณาเลือกคำตอบให้ครบทุกข้อก่อนส่งกระดาษคำตอบนะเพคะเจ้าหญิง');
+                return;
+            }
+
+            const total = lesson.questions.length;
+            const percentage = Math.round((correctCount / total) * 100);
+
+            document.getElementById('lesson-quiz-view').classList.add('hidden');
+            const resultView = document.getElementById('lesson-result-view');
+            const resultContent = document.getElementById('result-content');
+            resultView.classList.remove('hidden');
+
+            // เงื่อนไขสำคัญ: เกณฑ์ผ่านต้องได้ 80% ขึ้นไป
+            if (percentage >= 80) {
+                playRoyalChime('success');
+                resultView.className = 'royal-card p-8 text-center border-4 border-amber-400 bg-gradient-to-b from-amber-50 to-pink-50';
+                
+                // อัปเดตสถานะในระบบหากเป็นวิชาภาษาอังกฤษ
+                if (appState.currentLessonKey === 'english') {
+                    appState.englishPassed = true;
+                    appState.englishScore = Math.max(85, percentage);
+                    updateDashboardAfterPass();
+                }
+
+                resultContent.innerHTML = `
+                    <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-tr from-amber-400 to-pink-500 text-white flex items-center justify-center text-4xl shadow-lg mb-4 animate-bounce">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">ผ่านเกณฑ์มาตรฐานราชสำนัก (≥ 80%)</span>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-purple-950 mt-3">ขอแสดงความยินดีด้วยเพคะ เจ้าหญิง!</h3>
+                    <p class="text-lg font-bold text-amber-600 mt-1">คะแนนของพระองค์คือ ${correctCount}/${total} ข้อ (${percentage}%)</p>
+                    <p class="text-sm text-purple-800 max-w-lg mx-auto mt-2">
+                        พระองค์ทรงปลดล็อกมงกุฎความสำเร็จและอัปเกรดค่าพลังความรู้ในแดชบอร์ดเรียบร้อยแล้วเพคะ!
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-3 mt-6">
+                        <button onclick="switchTab('dashboard')" class="btn-royal-gold px-6 py-3 rounded-xl font-bold text-sm flex items-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-chart-pie"></i> กลับไปดูพลังที่เพิ่มขึ้นในแดชบอร์ด
+                        </button>
+                        <button onclick="switchTab('matching')" class="btn-royal-pink px-6 py-3 rounded-xl font-bold text-sm flex items-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-user-group"></i> ไปจับคู่ติว Skill-Swap ต่อ
+                        </button>
+                    </div>
+                `;
+            } else {
+                // กรณีสอบไม่ผ่าน (< 80%) -> ล็อกไม่ให้ผ่าน และบังคับ/นำทางกลับไปอ่านเนื้อหาใหม่
+                playRoyalChime('gentle-fail');
+                resultView.className = 'royal-card p-8 text-center border-4 border-rose-300 bg-gradient-to-b from-rose-50 to-purple-50';
+
+                resultContent.innerHTML = `
+                    <div class="w-20 h-20 mx-auto rounded-full bg-rose-100 border-2 border-rose-300 text-rose-500 flex items-center justify-center text-3xl shadow-inner mb-4">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">ยังไม่ผ่านเกณฑ์ (ต้องได้ 80% ขึ้นไป)</span>
+                    <h3 class="text-xl sm:text-2xl font-bold text-rose-950 mt-3">
+                        “ยังไม่ผ่านเกณฑ์นะเพคะ เจ้าหญิงต้องกลับไปทบทวนตำราก่อน”
+                    </h3>
+                    <p class="text-base font-bold text-rose-600 mt-1">คะแนนที่ได้: ${correctCount}/${total} ข้อ (${percentage}%)</p>
+                    <p class="text-sm text-purple-800 max-w-md mx-auto mt-2 leading-relaxed">
+                        ระบบขออนุญาต <b>ล็อกการผ่านบทเรียนนี้ไว้ชั่วคราว</b> เพื่อความแม่นยำทางปัญญาของเจ้าหญิง เชิญเสด็จกลับไปอ่านคัมภีร์สรุปบทเรียนอีกครั้งก่อนกลับมาสอบซ่อมนะเพคะ
+                    </p>
+                    <div class="mt-6">
+                        <button onclick="backToStudyScroll()" class="btn-royal-pink px-7 py-3.5 rounded-2xl font-bold text-sm sm:text-base inline-flex items-center gap-2 shadow-lg cursor-pointer">
+                            <i class="fa-solid fa-book-open"></i>
+                            <span>กลับไปหน้าอ่านเนื้อหาบทเรียนเพื่อทบทวนใหม่</span>
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        function updateDashboardAfterPass() {
+            // อัปเดตแถบพลังภาษาอังกฤษในแดชบอร์ด
+            document.getElementById('skill-eng-text').innerText = `${appState.englishScore}%`;
+            document.getElementById('skill-eng-text').className = 'font-bold text-emerald-600';
+            
+            const bar = document.getElementById('skill-eng-bar');
+            bar.style.width = `${appState.englishScore}%`;
+            bar.className = 'h-full rounded-full bg-gradient-to-r from-emerald-400 to-teal-500 transition-all duration-700';
+
+            const tag = document.getElementById('skill-eng-tag');
+            tag.innerText = 'ผ่านเกณฑ์แล้ว • จุดแข็งใหม่';
+            tag.className = 'px-2 py-0.5 text-xs rounded-full bg-emerald-100 text-emerald-700 font-bold';
+
+            // อัปเดตเหรียญตรา & มงกุฎ
+            document.getElementById('header-crown-count').innerText = '2 / 2 บทเรียน';
+            document.getElementById('badge-english').classList.remove('hidden');
+            document.getElementById('lesson-alert-dot').classList.add('hidden');
+            document.getElementById('badge-lock-eng').innerHTML = '<i class="fa-solid fa-check-circle"></i>';
+
+            // อัปเดตภารกิจ
+            const mItem = document.getElementById('mission-eng-item');
+            mItem.className = 'flex items-center justify-between p-3 rounded-xl bg-white border border-emerald-200';
+            document.getElementById('mission-eng-icon').className = 'fa-solid fa-circle-check text-emerald-500';
+            const mStatus = document.getElementById('mission-eng-status');
+            mStatus.innerText = 'สำเร็จแล้ว';
+            mStatus.className = 'text-xs font-bold text-emerald-600';
+        }
+
+        // =========================================================================
+        // 6. ระบบจับคู่ติว Skill-Swap
+        // =========================================================================
+        function requestSkillSwap(partnerName, topic) {
+            playRoyalChime('success');
+            appState.activePartner = partnerName;
+            appState.activeTopic = topic;
+
+            // อัปเดตข้อมูลในห้องติว Royal Salon
+            document.getElementById('active-partner-name').innerText = partnerName;
+            document.getElementById('active-swap-topic').innerText = topic;
+            document.getElementById('partner-pill').innerText = `✨ ${partnerName.split(' ')[0]}`;
+
+            // อัปเดตภารกิจในแดชบอร์ด
+            document.getElementById('mission-swap-icon').className = 'fa-solid fa-circle-check text-emerald-500';
+            const swapStatus = document.getElementById('mission-swap-status');
+            swapStatus.innerText = 'จับคู่สำเร็จ';
+            swapStatus.className = 'text-xs font-bold text-emerald-600';
+
+            showRoyalToast('จับคู่ติว Skill-Swap สำเร็จ!', `กำลังพาเจ้าหญิงเข้าสู่ห้องติว Royal Salon ร่วมกับ ${partnerName} เพคะ`);
+
+            setTimeout(() => {
+                switchTab('salon');
+            }, 900);
+        }
+
+        // =========================================================================
+        // 7. ห้องติว Co-working Space: นาฬิกา Pomodoro & สมุดโน้ต AI
+        // =========================================================================
+        function updatePomodoroDisplay() {
+            const mins = Math.floor(appState.pomoSeconds / 60);
+            const secs = appState.pomoSeconds % 60;
+            document.getElementById('pomodoro-display').innerText = 
+                `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function setPomodoroMode(mode) {
+            pausePomodoro();
+            appState.pomoMode = mode;
+            const badge = document.getElementById('pomo-mode-badge');
+            const btnFocus = document.getElementById('btn-mode-focus');
+            const btnBreak = document.getElementById('btn-mode-break');
+
+            if (mode === 'focus') {
+                appState.pomoSeconds = 25 * 60;
+                badge.innerText = 'โหมดตั้งใจอ่าน (25 นาที)';
+                badge.className = 'px-3 py-1 rounded-full bg-pink-100 text-pink-700 text-xs font-bold';
+                btnFocus.className = 'px-4 py-1.5 rounded-xl text-xs font-bold bg-pink-600 text-white shadow transition';
+                btnBreak.className = 'px-4 py-1.5 rounded-xl text-xs font-bold bg-purple-100 text-purple-800 hover:bg-purple-200 transition';
+                document.getElementById('pomodoro-status-text').innerText = 'พร้อมเริ่มช่วงเวลาแห่งปัญญาเพคะ';
+            } else {
+                appState.pomoSeconds = 5 * 60;
+                badge.innerText = 'โหมดจิบน้ำชาพักผ่อน (5 นาที)';
+                badge.className = 'px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold';
+                btnBreak.className = 'px-4 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-white shadow transition';
+                btnFocus.className = 'px-4 py-1.5 rounded-xl text-xs font-bold bg-pink-100 text-pink-800 hover:bg-pink-200 transition';
+                document.getElementById('pomodoro-status-text').innerText = 'พักสายตาและจิบชาดอกไม้หอมๆ เพคะ';
+            }
+            updatePomodoroDisplay();
+        }
+
+        function startPomodoro() {
+            if (appState.pomoRunning) return;
+            appState.pomoRunning = true;
+            document.getElementById('pomodoro-status-text').innerText = 
+                appState.pomoMode === 'focus' ? 'กำลังจับเวลาอ่านหนังสือร่วมกับคู่ติว...' : 'กำลังพักผ่อนอย่างสง่างาม...';
+
+            appState.pomoInterval = setInterval(() => {
+                if (appState.pomoSeconds > 0) {
+                    appState.pomoSeconds--;
+                    updatePomodoroDisplay();
+                } else {
+                    simulateTimerFinish();
+                }
+            }, 1000);
+        }
+
+        function pausePomodoro() {
+            appState.pomoRunning = false;
+            clearInterval(appState.pomoInterval);
+            document.getElementById('pomodoro-status-text').innerText = 'หยุดพักเวลาชั่วคราวเพคะ';
+        }
+
+        function resetPomodoro() {
+            setPomodoroMode(appState.pomoMode);
+        }
+
+        function simulateTimerFinish() {
+            pausePomodoro();
+            playRoyalChime('success');
+            if (appState.pomoMode === 'focus') {
+                showRoyalToast('หมดเวลาอ่านหนังสือ 25 นาทีแล้วเพคะ!', 'เก่งมากเจ้าหญิง! ได้เวลาสลับไปโหมดจิบน้ำชาพักผ่อน 5 นาทีแล้วเพคะ');
+                setPomodoroMode('break');
+            } else {
+                showRoyalToast('หมดเวลาพักผ่อนแล้วเพคะ!', 'พร้อมกลับมาลุยติวต่อในรอบถัดไปหรือยังเพคะเจ้าหญิง?');
+                setPomodoroMode('focus');
+            }
+        }
+
+        // ระบบโน้ตสรุป Real-time & AI Summarizer
+        const initialNotes = `สรุปการติวแลกเปลี่ยนความรู้ (Skill-Swap Session)
+1. [English Grammar] Present Simple ใช้กับความจริงและกิจวัตร ประธานเอกพจน์กริยาต้องเติม s/es เสมอ
+2. [English Grammar] If-Clause แบบที่ 2 ใช้ "If I were you, I would..." สำหรับการสมมติในปัจจุบัน
+3. [Calculus] การหาอนุพันธ์ Power Rule คือดึงเลขชี้กำลังลงมาคูณด้านหน้า แล้วลดเลขชี้กำลังลง 1 เช่น d/dx(x³) = 3x²`;
+
+        document.getElementById('shared-notes-area').value = initialNotes;
+
+        function insertHighlightTemplate() {
+            const area = document.getElementById('shared-notes-area');
+            area.value += `\n⭐ [จุดสำคัญออกสอบ]: `;
+            area.focus();
+            document.getElementById('note-last-saved').innerText = 'อัปเดตเมื่อสักครู่';
+        }
+
+        function addPartnerNoteSimulation() {
+            const area = document.getElementById('shared-notes-area');
+            const partnerFirst = appState.activePartner.split(' ')[0];
+            area.value += `\n💬 [${partnerFirst} เพิ่มโน้ต]: อย่าลืมทบทวน Irregular Verbs (กริยา 3 ช่อง) ก่อนทำแบบทดสอบนะ!`;
+            showRoyalToast('ซิงค์โน้ตใหม่จากคู่ติว!', `${partnerFirst} ได้เพิ่มข้อความลงในสมุดบันทึกเวทมนตร์เพคะ`);
+        }
+
+        function summarizeNotesWithAI() {
+            const rawText = document.getElementById('shared-notes-area').value.trim();
+            if (!rawText) {
+                showRoyalToast('สมุดบันทึกยังว่างอยู่เพคะ', 'กรุณาพิมพ์เนื้อหาบทเรียนก่อนให้ PeerSync AI ช่วยสรุปนะเพคะ');
+                return;
+            }
+
+            playRoyalChime('sparkle');
+            const lines = rawText.split('\n').map(l => l.trim()).filter(l => l.length > 5);
+            const bulletsContainer = document.getElementById('ai-note-bullets');
+            bulletsContainer.innerHTML = '';
+
+            // สร้าง Bullet points สรุปอัตโนมัติจากข้อความที่พิมพ์
+            const summaryLines = lines.slice(0, 5).map(line => {
+                // ตัดคำฟุ่มเฟือยและจัดรูปแบบให้กระชับ
+                let clean = line.replace(/^[0-9]+\.\s*/, '').replace(/^💬\s*/, '');
+                if (clean.length > 85) {
+                    clean = clean.substring(0, 82) + '...';
+                }
+                return clean;
+            });
+
+            summaryLines.forEach(point => {
+                const li = document.createElement('li');
+                li.innerHTML = `<span class="font-medium">${point}</span>`;
+                bulletsContainer.appendChild(li);
+            });
+
+            document.getElementById('ai-note-summary-box').classList.remove('hidden');
+            showRoyalToast('PeerSync AI สรุปโน้ตสำเร็จ!', 'ย่อเนื้อหาสำคัญเป็น Bullet points เรียบร้อยแล้วเพคะ');
+        }
+
+        function saveNoteToast() {
+            document.getElementById('note-last-saved').innerText = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.';
+            showRoyalToast('บันทึกตำราเรียบร้อย', 'เก็บสรุปบทเรียนลงในหอสมุดส่วนตัวของเจ้าหญิงแล้วเพคะ');
+        }
+
+        // =========================================================================
+        // 8. ระบบห้องสมุดหลวง (ROYAL LIBRARY & INTERACTIVE BOOK READER)
+        // =========================================================================
+        function setLibraryCategory(cat) {
+            appState.libraryCategory = cat;
+            document.querySelectorAll('.lib-cat-btn').forEach(btn => {
+                btn.className = 'lib-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-purple-800 border border-pink-200 hover:bg-pink-50 transition cursor-pointer';
+            });
+            const activeBtn = document.getElementById(`cat-btn-${cat}`);
+            if (activeBtn) {
+                activeBtn.className = 'lib-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow transition cursor-pointer';
+            }
+            renderRoyalLibrary();
+        }
+
+        function filterLibraryBooks() {
+            renderRoyalLibrary();
+        }
+
+        function renderRoyalLibrary() {
+            const grid = document.getElementById('library-books-grid');
+            if (!grid) return;
+
+            const searchInput = document.getElementById('library-search-input');
+            const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+
+            const filteredBooks = royalBooksDB.filter(book => {
+                const matchCat = appState.libraryCategory === 'all' || book.category === appState.libraryCategory;
+                const matchText = !query ||
+                    book.title.toLowerCase().includes(query) ||
+                    book.description.toLowerCase().includes(query) ||
+                    book.subjectLabel.toLowerCase().includes(query);
+                return matchCat && matchText;
+            });
+
+            if (filteredBooks.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full royal-card p-10 text-center space-y-3">
+                        <div class="text-4xl">🔍</div>
+                        <h3 class="text-lg font-bold text-purple-950">ไม่พบตำราที่ค้นหาเพคะเจ้าหญิง</h3>
+                        <p class="text-sm text-purple-700">ลองเปลี่ยนคำค้นหา หรือกดเลือกหมวดหมู่ "ทั้งหมด" เพื่อดูตำราทุกเล่มในหอสมุดหลวงนะเพคะ</p>
+                        <button onclick="document.getElementById('library-search-input').value=''; setLibraryCategory('all');" class="btn-royal-pink px-5 py-2 rounded-xl text-xs font-bold cursor-pointer">
+                            แสดงตำราทั้งหมด
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = '';
+            filteredBooks.forEach(book => {
+                const card = document.createElement('div');
+                card.className = `royal-card p-6 flex flex-col justify-between bg-gradient-to-br ${book.coverGradient} border-2 border-pink-200 hover:border-amber-400`;
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold border ${book.badgeColor}">
+                                ${book.subjectLabel}
+                            </span>
+                            <span class="text-xs font-semibold text-purple-700 bg-white/80 px-2.5 py-1 rounded-full border border-pink-100">
+                                <i class="fa-regular fa-clock mr-1 text-pink-500"></i>${book.readTime}
+                            </span>
+                        </div>
+
+                        <div class="flex items-center gap-3.5 mb-3">
+                            <div class="w-14 h-14 rounded-2xl bg-white border-2 border-amber-300 flex items-center justify-center text-3xl shadow-sm shrink-0">
+                                ${book.icon}
+                            </div>
+                            <div>
+                                <h3 class="text-base sm:text-lg font-bold text-purple-950 leading-snug">${book.title}</h3>
+                                <span class="text-xs text-amber-800 font-semibold">${book.difficulty}</span>
+                            </div>
+                        </div>
+
+                        <p class="text-xs sm:text-sm text-purple-900/85 leading-relaxed bg-white/75 p-3.5 rounded-2xl border border-white">
+                            ${book.description}
+                        </p>
+                    </div>
+
+                    <div class="mt-5 pt-3.5 border-t border-pink-200/70 flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-purple-700">
+                            <i class="fa-solid fa-layer-group text-pink-500 mr-1"></i>${book.pages.length} บทเรียนย่อย
+                        </span>
+                        <button onclick="openBookReader('${book.id}')" class="btn-royal-gold px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+                            <span>📖 เปิดอ่านหนังสือ</span>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function openBookReader(bookId) {
+            const book = royalBooksDB.find(b => b.id === bookId);
+            if (!book) return;
+
+            appState.activeBookId = bookId;
+            appState.activeBookPageIndex = 0;
+
+            document.getElementById('reader-book-icon').innerText = book.icon;
+            document.getElementById('reader-book-subject').innerText = book.subjectLabel;
+            document.getElementById('reader-book-title').innerText = book.title;
+            document.getElementById('reader-ai-summary-box').classList.add('hidden');
+
+            renderBookPage();
+            document.getElementById('royal-book-reader-modal').classList.remove('hidden');
+            playRoyalChime('sparkle');
+        }
+
+        function closeBookReader() {
+            document.getElementById('royal-book-reader-modal').classList.add('hidden');
+        }
+
+        function renderBookPage() {
+            const book = royalBooksDB.find(b => b.id === appState.activeBookId);
+            if (!book) return;
+
+            const pageIdx = appState.activeBookPageIndex;
+            const page = book.pages[pageIdx];
+
+            document.getElementById('reader-chapter-title').innerText = page.chapterTitle;
+            document.getElementById('reader-chapter-content').innerHTML = page.content;
+            document.getElementById('reader-page-indicator').innerText = `หน้าที่ ${pageIdx + 1} / ${book.pages.length}`;
+            document.getElementById('reader-ai-summary-box').classList.add('hidden');
+
+            // ปุ่มเลือกหน้าด้านบน
+            const tabsContainer = document.getElementById('reader-chapter-tabs');
+            tabsContainer.innerHTML = '';
+            book.pages.forEach((_, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => {
+                    appState.activeBookPageIndex = idx;
+                    renderBookPage();
+                };
+                btn.className = idx === pageIdx
+                    ? 'px-3 py-1 rounded-lg text-xs font-bold bg-pink-600 text-white shadow-sm cursor-pointer'
+                    : 'px-3 py-1 rounded-lg text-xs font-bold bg-white text-purple-800 border border-pink-200 hover:bg-pink-100 cursor-pointer';
+                btn.innerText = `หน้า ${idx + 1}`;
+                tabsContainer.appendChild(btn);
+            });
+
+            // สถานะปุ่มก่อนหน้า / หน้าถัดไป
+            document.getElementById('btn-prev-page').disabled = pageIdx === 0;
+            document.getElementById('btn-next-page').disabled = pageIdx >= book.pages.length - 1;
+        }
+
+        function changeBookPage(delta) {
+            const book = royalBooksDB.find(b => b.id === appState.activeBookId);
+            if (!book) return;
+
+            const nextIdx = appState.activeBookPageIndex + delta;
+            if (nextIdx >= 0 && nextIdx < book.pages.length) {
+                appState.activeBookPageIndex = nextIdx;
+                renderBookPage();
+            }
+        }
+
+        function summarizeCurrentBookPage() {
+            const book = royalBooksDB.find(b => b.id === appState.activeBookId);
+            if (!book) return;
+
+            const page = book.pages[appState.activeBookPageIndex];
+            document.getElementById('reader-ai-summary-text').innerText = `✨ ${page.aiTakeaway}`;
+            document.getElementById('reader-ai-summary-box').classList.remove('hidden');
+            playRoyalChime('sparkle');
+        }
+
+        function sendBookNoteToSalon() {
+            const book = royalBooksDB.find(b => b.id === appState.activeBookId);
+            if (!book) return;
+
+            const page = book.pages[appState.activeBookPageIndex];
+            const notesArea = document.getElementById('shared-notes-area');
+            notesArea.value += `\n\n📖 [สรุปจากห้องสมุดหลวง: ${book.title}]\n• ${page.aiTakeaway}`;
+            document.getElementById('note-last-saved').innerText = 'อัปเดตเมื่อสักครู่';
+
+            closeBookReader();
+            switchTab('salon');
+            playRoyalChime('success');
+            showRoyalToast('ส่งเข้าสมุดโน้ตห้องติวสำเร็จ!', 'นำสรุปจากหนังสือไปวางในสมุดบันทึกเวทมนตร์เรียบร้อยแล้วเพคะ');
+        }
+
+        // =========================================================================
+        // 9. ระบบเข้าสู่ระบบ ลงทะเบียน และออกจากระบบ (ROYAL AUTHENTICATION)
+        // =========================================================================
+        function switchAuthTab(mode) {
+            const loginForm = document.getElementById('auth-form-login');
+            const regForm = document.getElementById('auth-form-register');
+            const tabLogin = document.getElementById('auth-tab-login');
+            const tabReg = document.getElementById('auth-tab-register');
+
+            if (mode === 'login') {
+                loginForm.classList.remove('hidden');
+                regForm.classList.add('hidden');
+                tabLogin.className = 'flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow transition cursor-pointer';
+                tabReg.className = 'flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-purple-800 hover:bg-pink-100 transition cursor-pointer';
+            } else {
+                loginForm.classList.add('hidden');
+                regForm.classList.remove('hidden');
+                tabReg.className = 'flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow transition cursor-pointer';
+                tabLogin.className = 'flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-purple-800 hover:bg-pink-100 transition cursor-pointer';
+            }
+        }
+
+        function handleStandardLogin(event) {
+            event.preventDefault();
+            const emailInput = document.getElementById('login-email').value.trim().toLowerCase();
+            if (emailInput.includes('leo')) {
+                quickDemoLogin('leo');
+            } else {
+                quickDemoLogin('anya');
+            }
+        }
+
+        function quickDemoLogin(preset) {
+            if (preset === 'leo') {
+                applyUserProfile({
+                    name: 'เจ้าชายลีโอ (Prince Leo)',
+                    emoji: '🤴🏻',
+                    major: 'คณะอักษรศาสตร์อินเตอร์ ปี 2 • สายภาษาและการทูต',
+                    calc: 48,
+                    eng: 95,
+                    code: 76,
+                    badgeTitle: 'ปราชญ์อักษรศาสตร์',
+                    partner: 'เจ้าหญิงอัญญา (Princess Anya)',
+                    topic: 'แคลคูลัส ⇄ ภาษาอังกฤษ'
+                });
+            } else {
+                applyUserProfile({
+                    name: 'เจ้าหญิงอัญญา (Princess Anya)',
+                    emoji: '👸🏻',
+                    major: 'คณะวิศวกรรมศาสตร์ ปี 2 • สายวิชาการคำนวณและเวทมนตร์โค้ด',
+                    calc: 92,
+                    eng: 45,
+                    code: 78,
+                    badgeTitle: 'ราชินีแคลคูลัส',
+                    partner: 'เจ้าชายลีโอ (Prince Leo)',
+                    topic: 'ภาษาอังกฤษ ⇄ แคลคูลัส'
+                });
+            }
+            enterRoyalAcademy();
+        }
+
+        function handleRegister(event) {
+            event.preventDefault();
+            const name = document.getElementById('reg-name').value.trim() || 'เจ้าหญิงองค์ใหม่';
+            const major = document.getElementById('reg-major').value.trim() || 'คณะศิลปศาสตร์และวิทยาศาสตร์ • ราชวิทยาลัย';
+            const strength = document.getElementById('reg-strength').value;
+            const weakness = document.getElementById('reg-weakness').value;
+
+            let scores = { calc: 78, eng: 78, code: 78 };
+            scores[strength] = 91;
+            scores[weakness] = 45;
+
+            const badgeMap = {
+                calculus: 'ราชินีแคลคูลัส',
+                english: 'นักปราชญ์ภาษาอังกฤษ',
+                coding: 'จอมเวทย์แห่งโค้ด'
+            };
+
+            const isPrince = name.includes('เจ้าชาย') || name.toLowerCase().includes('prince');
+
+            applyUserProfile({
+                name: name,
+                emoji: isPrince ? '🤴🏻' : '👸🏻',
+                major: major,
+                calc: scores.calc,
+                eng: scores.eng,
+                code: scores.code,
+                badgeTitle: badgeMap[strength] || 'ดาวเด่นราชวิทยาลัย',
+                partner: 'เจ้าชายลีโอ (Prince Leo)',
+                topic: 'แลกเปลี่ยนความรู้ Skill-Swap'
+            });
+
+            enterRoyalAcademy();
+            showRoyalToast('ลงทะเบียนสำเร็จเพคะ!', `ยินดีต้อนรับ ${name} เข้าสู่ราชวิทยาลัยแห่งปัญญา`);
+        }
+
+        function applyUserProfile(profile) {
+            appState.userName = profile.name;
+            appState.userEmoji = profile.emoji;
+            appState.userMajor = profile.major;
+            appState.calculusScore = profile.calc;
+            appState.englishScore = profile.eng;
+            appState.codingScore = profile.code;
+            appState.englishPassed = profile.eng >= 80;
+            appState.calculusPassed = profile.calc >= 80;
+
+            const shortName = profile.name.split('(')[0].trim();
+            document.getElementById('header-user-emoji').innerText = profile.emoji;
+            document.getElementById('header-user-name').innerText = shortName;
+            document.getElementById('dashboard-user-name').innerText = profile.name;
+            document.getElementById('dashboard-user-major').innerHTML = `<i class="fa-solid fa-graduation-cap text-pink-600 mr-1"></i> ${profile.major}`;
+            document.getElementById('badge-primary-strength').innerHTML = `<i class="fa-solid fa-crown text-amber-500"></i> ${profile.badgeTitle}`;
+            document.getElementById('salon-self-pill').innerText = `${profile.emoji} ${shortName}`;
+
+            updateSingleSkillBar('calc', profile.calc);
+            updateSingleSkillBar('eng', profile.eng);
+            updateSingleSkillBar('code', profile.code);
+
+            appState.activePartner = profile.partner;
+            appState.activeTopic = profile.topic;
+            document.getElementById('active-partner-name').innerText = profile.partner;
+            document.getElementById('active-swap-topic').innerText = profile.topic;
+            document.getElementById('partner-pill').innerText = `✨ ${profile.partner.split(' ')[0]}`;
+        }
+
+        function updateSingleSkillBar(key, score) {
+            const textEl = document.getElementById(`skill-${key}-text`);
+            const barEl = document.getElementById(`skill-${key}-bar`);
+            const tagEl = document.getElementById(`skill-${key}-tag`);
+            if (!textEl || !barEl || !tagEl) return;
+
+            textEl.innerText = `${score}%`;
+            barEl.style.width = `${score}%`;
+
+            if (score >= 85) {
+                textEl.className = 'font-bold text-emerald-600';
+                barEl.className = 'h-full rounded-full bg-gradient-to-r from-emerald-400 to-teal-500 transition-all duration-700';
+                tagEl.innerText = 'จุดแข็ง (Strength)';
+                tagEl.className = 'px-2 py-0.5 text-xs rounded-full bg-emerald-100 text-emerald-700 font-bold';
+            } else if (score < 65) {
+                textEl.className = 'font-bold text-rose-600';
+                barEl.className = 'h-full rounded-full bg-gradient-to-r from-rose-400 to-pink-500 transition-all duration-700';
+                tagEl.innerText = 'จุดอ่อน - ต้องพัฒนา';
+                tagEl.className = 'px-2 py-0.5 text-xs rounded-full bg-rose-100 text-rose-700 font-bold animate-pulse';
+            } else {
+                textEl.className = 'font-bold text-purple-600';
+                barEl.className = 'h-full rounded-full bg-gradient-to-r from-purple-400 to-indigo-500 transition-all duration-700';
+                tagEl.innerText = 'เกณฑ์ดี';
+                tagEl.className = 'px-2 py-0.5 text-xs rounded-full bg-purple-100 text-purple-700 font-bold';
+            }
+        }
+
+        function enterRoyalAcademy() {
+            appState.isAuthenticated = true;
+            playRoyalChime('success');
+            document.getElementById('royal-auth-screen').classList.add('hidden');
+            document.getElementById('main-app-shell').classList.remove('hidden');
+            renderRoyalLibrary();
+            switchTab('dashboard');
+            runRoyalAIAnalysis();
+        }
+
+        function logoutRoyalAccount() {
+            pausePomodoro();
+            closeBookReader();
+            appState.isAuthenticated = false;
+            document.getElementById('main-app-shell').classList.add('hidden');
+            document.getElementById('royal-auth-screen').classList.remove('hidden');
+            showRoyalToast('ออกจากระบบเรียบร้อยเพคะ', 'ขอบคุณที่เสด็จมาศึกษาหาความรู้ที่ PeerSync AI Royal Academy');
+        }
+
+        // โหลดชั้นหนังสือเริ่มต้นเมื่อเปิดหน้าเว็บ
+        window.addEventListener('DOMContentLoaded', () => {
+            renderRoyalLibrary();
+        });
+    </script>
+</body>
+</html>
